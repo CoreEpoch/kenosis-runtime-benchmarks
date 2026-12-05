@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "private_assets": {
+    "source_repo": "CoreEpoch/kenosis",
+    "release_tag": "runtime-bench-linux-x64-2026-12-05",
+    "archive_name": "kenosis-runtime-bench-linux-x64.tar.gz",
+    "archive_sha256": "e38767316050c50360d9f32fdfb6abb55be6d46fd74fb865133d424e65b71bc0"
+  },
+  "models": {
+    "kokoro-82m": {
+      "id": "kokoro-82m",
+      "tier": 1,
+      "runner": "kokoro",
+      "display_name": "Kokoro-82M",
+      "task": "Text to Speech (24 kHz)",
+      "upstream_repo": "hexgrad/Kokoro-82M",
+      "upstream_license": "Apache-2.0",
+      "kenosis_runtime": {
+        "binary": "bin/kokoro_bench",
+        "model_file": "models/kokoro_82m_kenosis.onnx"
+      },
+      "voice_asset": {
+        "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+        "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+        "voice_file": "voices/bm_george.bin",
+        "tokenizer_file": "tokenizer.json",
+        "license": "Apache-2.0"
+      },
+      "timing_text": "When the morning train finally reached the old station, the passengers stepped onto the platform and walked slowly toward the warm lights of the town.",
+      "accuracy_dataset": {
+        "hf_repo": "openslr/librispeech_asr",
+        "hf_revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+        "hf_file": "all/test.clean/0000.parquet",
+        "split": "test.clean",
+        "license": "CC BY 4.0",
+        "num_sentences_full": 25
+      },
+      "wer_scorer": {
+        "hf_repo": "Systran/faster-whisper-base.en",
+        "hf_revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+        "license": "MIT (Systran/faster-whisper-base.en); Apache-2.0 (openai/whisper-base.en HF card)"
+      },
+      "protocol": {
+        "warmup": 1,
+        "runs": 3,
+        "rounds_full": 3
+      },
+      "rivals": {
+        "ort_fp32": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+          "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+          "hf_file": "onnx/model.onnx",
+          "license": "Apache-2.0"
+        },
+        "ort_public_uint8": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+          "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+          "hf_file": "onnx/model_uint8.onnx",
+          "license": "Apache-2.0"
+        },
+        "ort_public_quantized": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+          "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+          "hf_file": "onnx/model_quantized.onnx",
+          "license": "Apache-2.0",
+          "full_only": true
+        },
+        "audiocpp_q8_0": {
+          "runtime": "audio.cpp (native CPU)",
+          "source_repo": "https://github.com/0xShug0/audio.cpp.git",
+          "source_commit": "04a587779625f334b666b26f2ec92827f4cbfad7",
+          "source_license": "Apache-2.0",
+          "hf_repo": "audio-cpp/audio.cpp-gguf",
+          "hf_revision": "b675fd209dec9444ad9fa3cdc9e70d66c0090cd3",
+          "hf_file": "Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf",
+          "license": "Apache-2.0"
+        }
+      }
+    },
+    "whisper-small": {
+      "id": "whisper-small",
+      "tier": 1,
+      "runner": "whisper",
+      "display_name": "Whisper-small",
+      "task": "Speech to Text (English, greedy)",
+      "upstream_repo": "openai/whisper-small",
+      "upstream_license": "MIT (openai/whisper); Apache-2.0 (openai/whisper-small HF card)",
+      "kenosis_runtime": {
+        "binary": "bin/whisper_bench",
+        "encoder_file": "models/whisper_small_encoder_kenosis.onnx",
+        "decoder_file": "models/whisper_small_decoder_kenosis.onnx"
+      },
+      "dataset": {
+        "hf_repo": "openslr/librispeech_asr",
+        "hf_revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+        "hf_file": "all/test.clean/0000.parquet",
+        "split": "test.clean",
+        "license": "CC BY 4.0",
+        "num_clips_full": 25
+      },
+      "protocol": {
+        "warmup": 1,
+        "runs": 3,
+        "rounds_full": 3
+      },
+      "rivals": {
+        "ov_genai_int8": {
+          "runtime": "openvino-genai==2026.2.0.0",
+          "hf_repo": "OpenVINO/whisper-small-int8-ov",
+          "hf_revision": "5b831719e093f86e1970be663e524fe001489f9b",
+          "license": "Apache-2.0",
+          "hf_files": [
+            "openvino_encoder_model.xml",
+            "openvino_encoder_model.bin",
+            "openvino_decoder_model.xml",
+            "openvino_decoder_model.bin",
+            "openvino_tokenizer.xml",
+            "openvino_tokenizer.bin",
+            "openvino_detokenizer.xml",
+            "openvino_detokenizer.bin",
+            "openvino_config.json",
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "special_tokens_map.json",
+            "vocab.json",
+            "merges.txt",
+            "added_tokens.json",
+            "normalizer.json"
+          ]
+        },
+        "fw_int8": {
+          "runtime": "faster-whisper==1.2.1 (CTranslate2 INT8)",
+          "hf_repo": "Systran/faster-whisper-small",
+          "hf_revision": "536b0662742c02347bc0e980a01041f333bce120",
+          "license": "MIT",
+          "hf_files": [
+            "model.bin",
+            "config.json",
+            "tokenizer.json",
+            "vocabulary.txt"
+          ]
+        },
+        "wcpp_q8_0": {
+          "runtime": "whisper.cpp b5907 (native CPU, flash_attn=true)",
+          "source_repo": "https://github.com/ggml-org/whisper.cpp.git",
+          "source_commit": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec",
+          "source_license": "MIT",
+          "hf_repo": "ggerganov/whisper.cpp",
+          "hf_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "license": "MIT",
+          "hf_files": [
+            "ggml-small-q8_0.bin"
+          ]
+        },
+        "ort_fp32": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "onnx-community/whisper-small",
+          "hf_revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
+          "license": "MIT (openai/whisper); Apache-2.0 (openai/whisper-small HF card)",
+          "hf_files": [
+            "onnx/encoder_model.onnx",
+            "onnx/encoder_model_int8.onnx",
+            "onnx/decoder_model_merged.onnx",
+            "onnx/decoder_model_merged_int8.onnx",
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "tokenizer.json"
+          ]
+        }
+      }
+    },
+    "depth-anything-v2-small": {
+      "id": "depth-anything-v2-small",
+      "tier": 2,
+      "runner": "depth",
+      "display_name": "Depth-Anything-V2-Small",
+      "task": "Monocular Depth (364x364)",
+      "upstream_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+      "upstream_license": "Apache-2.0",
+      "kenosis_runtime": {
+        "binary": "bin/depth_bench",
+        "model_file": "models/depth_anything_v2_small_kenosis.onnx",
+        "alt_model_file": "models/depth_anything_v2_small_kenosis_alt.onnx"
+      },
+      "dataset": {
+        "manifest_file": "data/coco_val2017_ccby24.json",
+        "description": "24 COCO val2017 images tagged in COCO metadata as Flickr Commons (No known copyright restrictions, 5) or CC BY 2.0 (19)",
+        "num_images_full": 24
+      },
+      "protocol": {
+        "warmup": 1,
+        "runs": 3,
+        "rounds_full": 3,
+        "input_hw": 364
+      },
+      "rivals": {
+        "ort_fp32": {
+          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "hf_repo": "onnx-community/depth-anything-v2-small",
+          "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+          "hf_file": "onnx/model.onnx",
+          "license": "Apache-2.0"
+        },
+        "ort_public_uint8": {
+          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "hf_repo": "onnx-community/depth-anything-v2-small",
+          "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
+          "hf_file": "onnx/model_uint8.onnx",
+          "license": "Apache-2.0"
+        }
+      }
+    },
+    "bge-small-en-v1.5": {
+      "id": "bge-small-en-v1.5",
+      "tier": 2,
+      "runner": "bert",
+      "display_name": "BGE-small-en-v1.5",
+      "task": "Text Embeddings (128 tokens)",
+      "upstream_repo": "BAAI/bge-small-en-v1.5",
+      "upstream_license": "MIT",
+      "kenosis_runtime": {
+        "binary": "bin/bert_bench",
+        "model_file": "models/bge_small_en_v1_5_kenosis.onnx"
+      },
+      "tokenizer_asset": {
+        "hf_repo": "BAAI/bge-small-en-v1.5",
+        "hf_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "hf_file": "tokenizer.json",
+        "license": "MIT"
+      },
+      "dataset": {
+        "sentences_file": "data/bert_sentences_64.json",
+        "description": "64 original English sentences authored by Core Epoch LLC (Apache-2.0)"
+      },
+      "protocol": {
+        "warmup": 1,
+        "runs": 3,
+        "rounds_full": 3,
+        "batches_full": [1, 16],
+        "seq_len": 128,
+        "pool": "cls"
+      },
+      "rivals": {
+        "ort_fp32": {
+          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "hf_repo": "BAAI/bge-small-en-v1.5",
+          "hf_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "hf_file": "onnx/model.onnx",
+          "license": "MIT"
+        },
+        "ort_qdrant_opt": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "Qdrant/bge-small-en-v1.5-onnx-Q",
+          "hf_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+          "hf_file": "model_optimized.onnx",
+          "license": "MIT"
+        },
+        "ort_xenova_q8": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "Xenova/bge-small-en-v1.5",
+          "hf_revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+          "hf_file": "onnx/model_quantized.onnx",
+          "license": "MIT"
+        },
+        "ort_xenova_int8": {
+          "runtime": "onnxruntime==1.27.0",
+          "hf_repo": "Xenova/bge-small-en-v1.5",
+          "hf_revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+          "hf_file": "onnx/model_int8.onnx",
+          "license": "MIT"
+        }
+      }
+    }
+  }
+}

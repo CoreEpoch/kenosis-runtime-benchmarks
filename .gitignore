@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+_tmp/
+_work/
+_private_runtime/
+*.onnx
+*.bin
+*.gguf
+*.wav
+*.f32
+*.tar
+*.tar.gz
+*.exe
+*.dll
+*.so

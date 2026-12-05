@@ -1,0 +1,169 @@
+name: Run CPU Benchmarks
+
+# Manual workflow_dispatch ONLY.
+# Never uses pull_request, pull_request_target, workflow_run, push, or schedule triggers.
+#
+# Security boundary:
+#   - Every direct and transitive Python package is pinned to an exact version
+#     and SHA-256 wheel hash in requirements.txt and installed with
+#     `pip install --require-hashes --only-binary=:all:`.
+#   - Compiled Kenosis Runtime benchmark binaries and pre-quantized .onnx files are
+#     fetched from a private pre-release of CoreEpoch/kenosis using a read-only
+#     fine-grained PAT (secrets.KENOSIS_BENCH_ASSETS_TOKEN, Contents: Read-only on
+#     CoreEpoch/kenosis only).
+#   - Private assets are extracted exclusively to $RUNNER_TEMP/_private_runtime,
+#     never written inside $GITHUB_WORKSPACE, never cached, never uploaded, and
+#     deleted in an if: always() step BEFORE artifact upload and attestation.
+#   - Every output artifact is scanned by scripts/audit_repo.py before upload.
+#   - On public repositories, actions/attest writes SLSA build provenance
+#     attestations for every result file to GitHub and Sigstore's public
+#     transparency log (Rekor).
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model(s) to benchmark (kokoro-82m, whisper-small, depth-anything-v2-small, bge-small-en-v1.5, all-tier1, all-tier2, all)"
+        required: true
+        default: "bge-small-en-v1.5"
+        type: choice
+        options:
+          - kokoro-82m
+          - whisper-small
+          - depth-anything-v2-small
+          - bge-small-en-v1.5
+          - all-tier1
+          - all-tier2
+          - all
+      scope:
+        description: "sample (<10 min sanity check) or full (3 alternating rounds + full accuracy suite)"
+        required: true
+        default: "sample"
+        type: choice
+        options:
+          - sample
+          - full
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  benchmark-linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.scope == 'sample' && 15 || 90 }}
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - name: Record CPU model and 8-bit ISA flags
+        run: |
+          MODEL="$(lscpu | awk -F: '/^Model name:/{gsub(/^[ \t]+/, "", $2); print $2}')"
+          VENDOR="$(lscpu | awk -F: '/^Vendor ID:/{gsub(/^[ \t]+/, "", $2); print $2}')"
+          ISA="$(grep -o -w -E 'sse4_2|avx|avx2|fma|f16c|avx_vnni|avx512f|avx512bw|avx512vl|avx512_vnni|avx512_bf16|amx_int8' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+          echo "Processor: $MODEL ($VENDOR), logical CPUs: $(nproc)"
+          echo "ISA flags: $ISA"
+          {
+            echo "### Runner Hardware"
+            echo "- Processor: \`$MODEL\` (\`$VENDOR\`), \`$(nproc)\` logical CPUs"
+            echo "- ISA flags: \`$ISA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout benchmark repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install system tools and hash-pinned Python runtimes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ninja-build
+          python -m pip install --quiet --require-hashes --only-binary=:all: -r requirements.txt
+
+      - name: Fetch private runtime benchmark asset (read-only secret, never cached)
+        env:
+          GH_TOKEN: ${{ secrets.KENOSIS_BENCH_ASSETS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "ERROR: Repository secret KENOSIS_BENCH_ASSETS_TOKEN is not configured." >&2
+            exit 1
+          fi
+          read -r SRC_REPO REL_TAG ARCHIVE_NAME EXPECTED_SHA < <(python3 -c '
+          import json
+          cfg = json.load(open("models.json", encoding="utf-8"))["private_assets"]
+          print(cfg["source_repo"], cfg["release_tag"], cfg["archive_name"], cfg["archive_sha256"])
+          ')
+          PRIV="$RUNNER_TEMP/_private_runtime"
+          rm -rf "$PRIV"
+          mkdir -p "$PRIV"
+          gh release download "$REL_TAG" --repo "$SRC_REPO" --dir "$PRIV" --pattern "$ARCHIVE_NAME"
+          ACTUAL_SHA="$(sha256sum "$PRIV/$ARCHIVE_NAME" | awk '{print $1}')"
+          if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "ERROR: Private asset SHA-256 mismatch (expected $EXPECTED_SHA, got $ACTUAL_SHA)" >&2
+            rm -rf "$PRIV"
+            exit 1
+          fi
+          tar -xzf "$PRIV/$ARCHIVE_NAME" -C "$PRIV"
+          rm -f "$PRIV/$ARCHIVE_NAME"
+          ( cd "$PRIV" && sha256sum -c SHA256SUMS >/dev/null )
+          echo "Verified private benchmark asset ($REL_TAG, sha256=${ACTUAL_SHA:0:12}...)"
+
+      - name: Run configured benchmarks
+        env:
+          MODEL_SEL: ${{ inputs.model }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/public_out" "$RUNNER_TEMP/work"
+          python scripts/run_benchmark.py \
+            --config models.json \
+            --model "$MODEL_SEL" \
+            --scope "$SCOPE" \
+            --runtime-dir "$RUNNER_TEMP/_private_runtime" \
+            --work-dir "$RUNNER_TEMP/work" \
+            --out-dir "$RUNNER_TEMP/public_out" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete private runtime binaries and scratch files
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/_private_runtime" "$RUNNER_TEMP/work"
+          if [ -e "$RUNNER_TEMP/_private_runtime" ]; then
+            echo "ERROR: Failed to delete private runtime directory" >&2
+            exit 1
+          fi
+          echo "Confirmed private runtime assets deleted from runner."
+
+      - name: Audit output artifacts before upload
+        if: success()
+        run: |
+          python scripts/audit_repo.py --check-dir "$RUNNER_TEMP/public_out"
+
+      - name: Upload benchmark results and charts
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: benchmark-${{ inputs.model }}-${{ inputs.scope }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/public_out/*
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Generate Sigstore artifact attestations (public repository)
+        if: success() && github.event.repository.private == false
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/public_out/result_*.json
+            ${{ runner.temp }}/public_out/chart_*.svg
+            ${{ runner.temp }}/public_out/SHA256SUMS.txt
+
+      - name: Note private repository attestation status
+        if: success() && github.event.repository.private == true
+        run: |
+          echo "Repository is private: GitHub Artifact Attestations on GitHub Pro require a public repository (and public Sigstore Rekor is intentionally skipped while private). SHA256SUMS.txt covers all result files; Sigstore attestations activate automatically once the repository is public."

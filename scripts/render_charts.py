@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Render crisp, self-contained SVG horizontal bar charts from benchmark result JSONs.
+
+Zero external graphics dependencies; deterministic text SVG suitable for GitHub READMEs.
+
+Copyright 2026 Core Epoch LLC. Licensed under the Apache License, Version 2.0.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import sys
+from pathlib import Path
+
+
+def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float, bool]]]:
+    summary = result["summary"]
+    mid = result["model_id"]
+    if mid == "bge-small-en-v1.5":
+        bkey = "b1_s128" if "b1_s128" in summary else next(iter(summary))
+        by_t = summary[bkey]
+        tkey = sorted(by_t.keys(), key=lambda s: int(s.rstrip("t")), reverse=True)[0]
+        arms = by_t[tkey]
+        subtitle_job = f"1 x 128 tokens, {tkey}"
+    else:
+        tkey = sorted(summary.keys(), key=lambda s: int(s.rstrip("t")), reverse=True)[0]
+        arms = summary[tkey]
+        if mid == "kokoro-82m":
+            audio_s = next(iter(arms.values())).get("audio_s", "")
+            subtitle_job = f"One {audio_s} s spoken line, {tkey}"
+        elif mid == "whisper-small":
+            audio_s = next(iter(arms.values())).get("audio_s", "")
+            subtitle_job = f"One {audio_s} s human speech clip, {tkey}"
+        else:
+            subtitle_job = f"One 364x364 image, {tkey}"
+
+    rows = []
+    for arm_id, v in arms.items():
+        rows.append((v["label"], float(v["median_ms"]), float(v["ratio_vs_kenosis"]), arm_id == "kenosis_runtime"))
+    rows.sort(key=lambda r: r[1])
+    return subtitle_job, rows
+
+
+def render_result_svg(result: dict, svg_path: Path) -> None:
+    subtitle_job, rows = _pick_headline_arms(result)
+    proc = result["machine"].get("processor") or "Linux x64 CPU"
+    n_cpu = result["machine"].get("logical_cpus") or ""
+    date_s = str(result.get("date_utc", ""))[:10]
+
+    width = 820
+    left_pad = 280
+    right_pad = 145
+    top_pad = 78
+    row_h = 36
+    bar_h = 22
+    bottom_pad = 38
+    height = top_pad + len(rows) * row_h + bottom_pad
+    plot_w = width - left_pad - right_pad
+    max_val = max((r[1] for r in rows), default=1.0)
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(result["display_name"])} CPU benchmark">',
+        '<rect width="100%" height="100%" rx="10" fill="#0f172a"/>',
+        f'<text x="24" y="32" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="700">{html.escape(result["display_name"])}: {html.escape(result["task"])}</text>',
+        f'<text x="24" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12">{html.escape(subtitle_job)} | {html.escape(proc)} ({n_cpu} vCPUs) | Lower is faster</text>',
+    ]
+
+    for idx, (label, ms, ratio, is_ke) in enumerate(rows):
+        y = top_pad + idx * row_h
+        bar_w = max(4.0, (ms / max_val) * plot_w)
+        fill = "#38bdf8" if is_ke else "#475569"
+        txt_col = "#f8fafc" if is_ke else "#cbd5e1"
+        fw = "700" if is_ke else "400"
+        val_txt = f"{ms:.2f} ms" if ms < 100 else f"{ms:,.0f} ms"
+        ratio_txt = "1.0x" if is_ke else f"{ratio:.2f}x"
+        parts.append(
+            f'<text x="{left_pad - 12}" y="{y + 15}" text-anchor="end" fill="{txt_col}" '
+            f'font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" '
+            f'font-size="12" font-weight="{fw}">{html.escape(label)}</text>'
+        )
+        parts.append(
+            f'<rect x="{left_pad}" y="{y}" width="{bar_w:.1f}" height="{bar_h}" rx="4" fill="{fill}"/>'
+        )
+        parts.append(
+            f'<text x="{left_pad + bar_w + 8:.1f}" y="{y + 15}" fill="{txt_col}" '
+            f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" '
+            f'font-size="12" font-weight="{fw}">{html.escape(val_txt)} ({html.escape(ratio_txt)})</text>'
+        )
+
+    footer = f"Core Epoch Kenosis Runtime benchmarks | Measured {date_s} | Fresh process, 1 warmup, 3 timed runs"
+    parts.append(
+        f'<text x="24" y="{height - 14}" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">{html.escape(footer)}</text>'
+    )
+    parts.append("</svg>\n")
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text("\n".join(parts), encoding="utf-8")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Render SVG charts for one or more benchmark result JSONs.")
+    ap.add_argument("inputs", nargs="+", help="Result JSON file(s)")
+    ap.add_argument("--out-dir", default=None, help="Output directory (defaults to same folder as each JSON)")
+    args = ap.parse_args()
+    for p_str in args.inputs:
+        p = Path(p_str)
+        res = json.loads(p.read_text(encoding="utf-8"))
+        dst_dir = Path(args.out_dir) if args.out_dir else p.parent
+        out_svg = dst_dir / p.name.replace("result_", "chart_").replace(".json", ".svg")
+        render_result_svg(res, out_svg)
+        print(f"Rendered {out_svg}")
+
+
+if __name__ == "__main__":
+    main()
