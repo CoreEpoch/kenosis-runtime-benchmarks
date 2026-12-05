@@ -60,7 +60,7 @@ This repository downloads third-party open-weight models, open-source runtimes, 
 | Model | Upstream Repository | Pinned Revision | License |
 |---|---|---|---|
 | Kokoro-82M (weights, voice `bm_george`, tokenizer) | `hexgrad/Kokoro-82M` / `onnx-community/Kokoro-82M-v1.0-ONNX` | `1939ad2a8e416c0acfeecc08a694d14ef25f2231` | Apache-2.0 |
-| Kokoro-82M GGUF (`kokoro-82m-q8_0.gguf`) | `audio-cpp/audio.cpp-gguf` (`Kokoro-82M-GGUF`) | `b675fd209dec9444ad9fa3cdc9e70d66c0090cd3` | Apache-2.0 (per model table) |
+| Kokoro-82M GGUF (`kokoro-82m-q8_0.gguf`) | `audio-cpp/audio.cpp-gguf` (`Kokoro-82M-GGUF`) | `680397a54fcb7164b8bbcbb6c124b15f225f0806` | Apache-2.0 (per model table) |
 | Whisper-small (ONNX) | `openai/whisper-small` / `onnx-community/whisper-small` | `36050c46d777d46dc4b5f43f6d90574fc38f8732` | MIT (`openai/whisper`, Copyright 2022 OpenAI); Apache-2.0 listed on `openai/whisper-small` HF card |
 | Whisper-small (OpenVINO INT8) | `OpenVINO/whisper-small-int8-ov` | `5b831719e093f86e1970be663e524fe001489f9b` | Apache-2.0 |
 | Whisper-small (CTranslate2) | `Systran/faster-whisper-small` | `536b0662742c02347bc0e980a01041f333bce120` | MIT |
@@ -77,11 +77,11 @@ Every direct and transitive Python package installed by `.github/workflows/bench
 
 | Component | Source / Package | Version / Commit | License |
 |---|---|---|---|
-| ONNX Runtime | `onnxruntime` (Microsoft) | `1.27.0` (pinned) | MIT |
-| OpenVINO & OpenVINO GenAI | `openvino`, `openvino-genai` (Intel) | `2026.2.0` / `2026.2.0.0` (pinned) | Apache-2.0 |
-| faster-whisper & CTranslate2 | `faster-whisper`, `ctranslate2` | `1.2.1` / `4.8.1` (pinned) | MIT |
-| whisper.cpp | `https://github.com/ggml-org/whisper.cpp` | `5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec` (`b5907`, pinned) | MIT |
-| audio.cpp | `https://github.com/0xShug0/audio.cpp` | `04a587779625f334b666b26f2ec92827f4cbfad7` (pinned) | Apache-2.0 (Copyright 2026 ShugoAI LLC) |
+| ONNX Runtime | `onnxruntime` (Microsoft) | `1.32.0` (pinned) | MIT |
+| OpenVINO & OpenVINO GenAI | `openvino`, `openvino-genai` (Intel) | `2026.5.0` / `2026.5.0.0` (pinned) | Apache-2.0 |
+| faster-whisper & CTranslate2 | `faster-whisper`, `ctranslate2` | `1.2.1` / `4.9.2` (pinned) | MIT |
+| whisper.cpp | `https://github.com/ggml-org/whisper.cpp` | `96ec4d9823e9d0211944172da35f9f29134af990` (`v1.9.6`, pinned) | MIT |
+| audio.cpp | `https://github.com/0xShug0/audio.cpp` | `b913f2e4cfc731eb97712af5545d80f3dbd68cad` (`v0.9.7`, pinned) | Apache-2.0 (Copyright 2026 ShugoAI LLC) |
 | misaki (eSpeak-to-IPA rules adapted in `scripts/races/kokoro_race.py`) | `https://github.com/hexgrad/misaki` (`misaki/espeak.py`) | Adapted by Core Epoch LLC for standalone subprocess use | Apache-2.0 (hexgrad) |
 | whisper-normalizer | `whisper-normalizer` | `1.0.1` (pinned) | MIT |
 | espeak-ng | Ubuntu `espeak-ng` system CLI (invoked strictly as a separate subprocess for IPA text conversion, never linked) | Ubuntu 24.04 package (`1.51` series; exact version logged per run) | GPL-3.0-or-later |

@@ -2,7 +2,7 @@
 
 Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a private Rust CPU runtime. This repository runs head-to-head CPU benchmarks on GitHub-hosted Linux machines comparing Kenosis Runtime against ONNX Runtime, OpenVINO, faster-whisper, whisper.cpp, and audio.cpp. Every benchmark script, public test manifest, hash-pinned dependency lockfile, result JSON, and SVG chart lives here.
 
-Kenosis produces smaller standard `.onnx` model files. On supported models such as Depth-Anything-V2-Small and BGE-small-en-v1.5, the same `.onnx` file runs on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs Kenosis `.onnx` files faster on VNNI CPUs than ONNX Runtime, faster-whisper, whisper.cpp, and audio.cpp, with lower memory and faster startup than ONNX Runtime, OpenVINO, faster-whisper, and audio.cpp; on Whisper-small, whisper.cpp loads faster and uses less memory, and on Intel Xeon processors with AMX, OpenVINO can lead on BGE-small-en-v1.5. Benchmark tables and charts will be added here after the initial workflow runs complete.
+Kenosis produces smaller standard `.onnx` model files. On supported models such as Depth-Anything-V2-Small and BGE-small-en-v1.5, the same `.onnx` file runs on CPU in both ONNX Runtime and OpenVINO. Benchmark tables, charts, and measured claims will be added here after the full workflow runs complete.
 
 ## Protocol and Verification
 
@@ -16,7 +16,7 @@ Kenosis produces smaller standard `.onnx` model files. On supported models such 
 
 - Benchmarks run on Linux x64 only (no ARM binary yet).
 - Kenosis Runtime source code and compiled binaries remain private in `CoreEpoch/kenosis`.
-- Compared runtimes are pinned to exact versions in [`models.json`](models.json) and [`requirements.txt`](requirements.txt) (`onnxruntime 1.27.0`, `openvino 2026.2.0`, `openvino-genai 2026.2.0.0`, `faster-whisper 1.2.1`, `ctranslate2 4.8.1`, `whisper.cpp b5907`, `audio.cpp 04a5877`).
+- Compared runtimes are pinned to exact versions in [`models.json`](models.json) and [`requirements.txt`](requirements.txt) (`onnxruntime 1.32.0`, `openvino 2026.5.0`, `openvino-genai 2026.5.0.0`, `faster-whisper 1.2.1`, `ctranslate2 4.9.2`, `whisper.cpp v1.9.6`, `audio.cpp v0.9.7`).
 
 ## Licenses
 

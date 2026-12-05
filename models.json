@@ -47,21 +47,21 @@
       },
       "rivals": {
         "ort_fp32": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
           "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
           "hf_file": "onnx/model.onnx",
           "license": "Apache-2.0"
         },
         "ort_public_uint8": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
           "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
           "hf_file": "onnx/model_uint8.onnx",
           "license": "Apache-2.0"
         },
         "ort_public_quantized": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
           "hf_revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
           "hf_file": "onnx/model_quantized.onnx",
@@ -69,12 +69,12 @@
           "full_only": true
         },
         "audiocpp_q8_0": {
-          "runtime": "audio.cpp (native CPU)",
+          "runtime": "audio.cpp v0.9.7 (native CPU)",
           "source_repo": "https://github.com/0xShug0/audio.cpp.git",
-          "source_commit": "04a587779625f334b666b26f2ec92827f4cbfad7",
+          "source_commit": "b913f2e4cfc731eb97712af5545d80f3dbd68cad",
           "source_license": "Apache-2.0",
           "hf_repo": "audio-cpp/audio.cpp-gguf",
-          "hf_revision": "b675fd209dec9444ad9fa3cdc9e70d66c0090cd3",
+          "hf_revision": "680397a54fcb7164b8bbcbb6c124b15f225f0806",
           "hf_file": "Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf",
           "license": "Apache-2.0"
         }
@@ -108,7 +108,7 @@
       },
       "rivals": {
         "ov_genai_int8": {
-          "runtime": "openvino-genai==2026.2.0.0",
+          "runtime": "openvino-genai==2026.5.0.0",
           "hf_repo": "OpenVINO/whisper-small-int8-ov",
           "hf_revision": "5b831719e093f86e1970be663e524fe001489f9b",
           "license": "Apache-2.0",
@@ -135,7 +135,7 @@
           ]
         },
         "fw_int8": {
-          "runtime": "faster-whisper==1.2.1 (CTranslate2 INT8)",
+          "runtime": "faster-whisper==1.2.1 (ctranslate2==4.9.2 INT8)",
           "hf_repo": "Systran/faster-whisper-small",
           "hf_revision": "536b0662742c02347bc0e980a01041f333bce120",
           "license": "MIT",
@@ -147,9 +147,9 @@
           ]
         },
         "wcpp_q8_0": {
-          "runtime": "whisper.cpp b5907 (native CPU, flash_attn=true)",
+          "runtime": "whisper.cpp v1.9.6 (native CPU, flash_attn=true)",
           "source_repo": "https://github.com/ggml-org/whisper.cpp.git",
-          "source_commit": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec",
+          "source_commit": "96ec4d9823e9d0211944172da35f9f29134af990",
           "source_license": "MIT",
           "hf_repo": "ggerganov/whisper.cpp",
           "hf_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
@@ -159,7 +159,7 @@
           ]
         },
         "ort_fp32": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "onnx-community/whisper-small",
           "hf_revision": "36050c46d777d46dc4b5f43f6d90574fc38f8732",
           "license": "MIT (openai/whisper); Apache-2.0 (openai/whisper-small HF card)",
@@ -202,14 +202,14 @@
       },
       "rivals": {
         "ort_fp32": {
-          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
           "hf_repo": "onnx-community/depth-anything-v2-small",
           "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
           "hf_file": "onnx/model.onnx",
           "license": "Apache-2.0"
         },
         "ort_public_uint8": {
-          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
           "hf_repo": "onnx-community/depth-anything-v2-small",
           "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
           "hf_file": "onnx/model_uint8.onnx",
@@ -249,28 +249,28 @@
       },
       "rivals": {
         "ort_fp32": {
-          "runtime": "onnxruntime==1.27.0 / openvino==2026.2.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
           "hf_repo": "BAAI/bge-small-en-v1.5",
           "hf_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
           "hf_file": "onnx/model.onnx",
           "license": "MIT"
         },
         "ort_qdrant_opt": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "Qdrant/bge-small-en-v1.5-onnx-Q",
           "hf_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
           "hf_file": "model_optimized.onnx",
           "license": "MIT"
         },
         "ort_xenova_q8": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "Xenova/bge-small-en-v1.5",
           "hf_revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
           "hf_file": "onnx/model_quantized.onnx",
           "license": "MIT"
         },
         "ort_xenova_int8": {
-          "runtime": "onnxruntime==1.27.0",
+          "runtime": "onnxruntime==1.32.0",
           "hf_repo": "Xenova/bge-small-en-v1.5",
           "hf_revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
           "hf_file": "onnx/model_int8.onnx",

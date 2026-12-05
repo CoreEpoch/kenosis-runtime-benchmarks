@@ -1,5 +1,5 @@
 // Copyright 2026 Core Epoch LLC. Licensed under the Apache License, Version 2.0.
-// Unified-protocol benchmark & accuracy driver for whisper.cpp (b5907).
+// Unified-protocol benchmark & accuracy driver for whisper.cpp (v1.9.6).
 //
 // Protocol: fresh process -> load model once -> warmup passes -> timed runs on
 // the exact same 16 kHz PCM16 WAV (English, greedy beam=1 / best_of=1,

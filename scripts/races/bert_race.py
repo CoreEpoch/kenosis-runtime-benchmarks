@@ -225,6 +225,7 @@ def run(
 
     arms = [
         {"id": "kenosis_runtime", "label": "Kenosis Runtime + Kenosis .onnx", "rt": "ke", "model": ke_onnx},
+        {"id": "ort_kenosis", "label": "ONNX Runtime + Kenosis .onnx (same)", "rt": "ort", "model": ke_onnx},
         {"id": "ort_xenova_int8", "label": "ONNX Runtime + public INT8 (Xenova)", "rt": "ort", "model": pub_paths["ort_xenova_int8"]},
         {"id": "ort_xenova_q8", "label": "ONNX Runtime + Xenova quantized", "rt": "ort", "model": pub_paths["ort_xenova_q8"]},
         {"id": "ov_kenosis", "label": "OpenVINO + Kenosis .onnx (same)", "rt": "ov", "model": ke_onnx},
@@ -232,7 +233,7 @@ def run(
         {"id": "ov_fp32", "label": "OpenVINO + Original (FP32)", "rt": "ov", "model": pub_paths["ort_fp32"]},
     ]
     if "ort_qdrant_opt" in pub_paths:
-        arms.insert(3, {"id": "ort_qdrant_opt", "label": "ONNX Runtime + Qdrant optimized", "rt": "ort", "model": pub_paths["ort_qdrant_opt"]})
+        arms.insert(4, {"id": "ort_qdrant_opt", "label": "ONNX Runtime + Qdrant optimized", "rt": "ort", "model": pub_paths["ort_qdrant_opt"]})
 
     parent_rss_before = C.vmhwm_mb()
     speed: dict[str, dict] = {}
