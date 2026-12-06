@@ -8,7 +8,7 @@ Protocol:
   - Fresh isolated subprocess
   - Load model once (load_ms)
   - 1 warmup pass on the exact same tokenized real English inputs
-  - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms for Python runtimes; bert_bench reports the median only)
+  - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample
   - Isolated child peak RSS via /proc/self/status VmHWM (os.wait4 fallback on Linux)
   - Accuracy: 64 English sentences at sequence length 64 scored for cosine similarity
@@ -201,7 +201,9 @@ def run(
 
     ke_bin = runtime_dir / model_cfg["kenosis_runtime"]["binary"]
     ke_onnx = runtime_dir / model_cfg["kenosis_runtime"]["model_file"]
-    assert ke_bin.exists() and ke_onnx.exists()
+    ke_alt_rel = model_cfg["kenosis_runtime"].get("alt_model_file")
+    ke_alt = (runtime_dir / ke_alt_rel) if ke_alt_rel else ke_onnx
+    assert ke_bin.exists() and ke_onnx.exists() and ke_alt.exists()
 
     pub_paths: dict[str, Path] = {}
     for arm_id, rcfg in model_cfg["rivals"].items():
@@ -223,12 +225,14 @@ def run(
     sent_path = repo_root / model_cfg["dataset"]["sentences_file"]
     tok_bins = tokenize_in_child(tok_path, sent_path, work_dir / "inputs", batches, seq_len)
 
+    alt_mb = f"{ke_alt.stat().st_size / 1e6:.1f} MB"
+    alt_suffix = f" ({alt_mb})" if ke_alt != ke_onnx else " (same)"
     arms = [
         {"id": "kenosis_runtime", "label": "Kenosis Runtime + Kenosis .onnx", "rt": "ke", "model": ke_onnx},
-        {"id": "ort_kenosis", "label": "ONNX Runtime + Kenosis .onnx (same)", "rt": "ort", "model": ke_onnx},
+        {"id": "ort_kenosis", "label": f"ONNX Runtime + Kenosis .onnx{alt_suffix}", "rt": "ort", "model": ke_alt},
         {"id": "ort_xenova_int8", "label": "ONNX Runtime + public INT8 (Xenova)", "rt": "ort", "model": pub_paths["ort_xenova_int8"]},
         {"id": "ort_xenova_q8", "label": "ONNX Runtime + Xenova quantized", "rt": "ort", "model": pub_paths["ort_xenova_q8"]},
-        {"id": "ov_kenosis", "label": "OpenVINO + Kenosis .onnx (same)", "rt": "ov", "model": ke_onnx},
+        {"id": "ov_kenosis", "label": f"OpenVINO + Kenosis .onnx{alt_suffix}", "rt": "ov", "model": ke_alt},
         {"id": "ort_fp32", "label": "ONNX Runtime + Original (FP32)", "rt": "ort", "model": pub_paths["ort_fp32"]},
         {"id": "ov_fp32", "label": "OpenVINO + Original (FP32)", "rt": "ov", "model": pub_paths["ort_fp32"]},
     ]
@@ -360,6 +364,8 @@ def run(
             print(f"[bert ACC] {arm['id']:18s}: cos={acc_results[arm['id']]['mean_cos_vs_fp32']:.6f}", flush=True)
 
     files_meta = {"kenosis_onnx": {"file": ke_onnx.name, "bytes": ke_onnx.stat().st_size, "sha256": C.sha256(ke_onnx)}}
+    if ke_alt != ke_onnx:
+        files_meta["kenosis_alt_onnx"] = {"file": ke_alt.name, "bytes": ke_alt.stat().st_size, "sha256": C.sha256(ke_alt)}
     for k, p in pub_paths.items():
         files_meta[k] = {"file": p.name, "bytes": p.stat().st_size, "sha256": C.sha256(p)}
 

@@ -3,7 +3,7 @@
 
 Protocol:
   - Fresh isolated subprocess
-  - Load model once (load_ms; kokoro_bench times KokoroModel::load_with_config before KokoroState::with_threads)
+  - Load model once (load_ms; includes KokoroState thread-pool and buffer setup for Kenosis Runtime)
   - 1 warmup pass on the same IPA phoneme input and bm_george voice vector
   - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample

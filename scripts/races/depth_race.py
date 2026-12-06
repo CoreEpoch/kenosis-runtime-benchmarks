@@ -287,7 +287,7 @@ def run(
                 round_rows[arm["id"]].append(d)
                 print(
                     f"[depth {thr}t r{rd + 1}] {arm['id']:20s}: {d['median_ms']:6.2f} ms | "
-                    f"load {d['load_ms']:6.1f} ms | RSS {d.get('peak_rss_mb')}",
+                    f"load {d['load_ms'] + d.get('state_ms', 0.0):6.1f} ms | RSS {d.get('peak_rss_mb')}",
                     flush=True,
                 )
 

@@ -3,7 +3,7 @@
 
 Protocol:
   - Fresh isolated subprocess
-  - Load model once (load_ms; whisper_bench emits raw token IDs decoded in the parent harness outside child load_ms, median_ms, and peak_rss_mb)
+  - Load model and tokenizer once (load_ms; whisper_bench loads tokenizer.json and decodes tokens to UTF-8 text inside the timed subprocess, matching every rival)
   - 1 warmup pass on the exact same 16 kHz PCM16 LibriSpeech test-clean WAV
   - 3 timed runs on the exact same WAV (English, greedy beam=1, temperature=0.0,
     no timestamps, no previous-text context; median per round in round_medians_ms
@@ -25,7 +25,6 @@ import time
 from pathlib import Path
 
 from huggingface_hub import hf_hub_download
-from tokenizers import Tokenizer
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -311,7 +310,6 @@ def run(
     ct2_dir = dl_dir / "fw_int8"
     wcpp_model = dl_dir / "wcpp_q8_0" / "ggml-small-q8_0.bin"
     tok_path = onnx_root / "tokenizer.json"
-    tok = Tokenizer.from_file(str(tok_path))
 
     ov_weights = [
         ov_dir / "openvino_encoder_model.xml",
@@ -385,7 +383,7 @@ def run(
                 if arm["rt"] == "ke":
                     cmd = [
                         str(ke_bin), "--enc", arm["enc"], "--dec", arm["dec"],
-                        "--wav", wav_path, "--mode", "int8",
+                        "--wav", wav_path, "--tokenizer", str(tok_path), "--mode", "int8",
                         "--threads", str(thr), "--warmup", str(warmup), "--runs", str(runs),
                     ]
                 elif arm["rt"] == "wcpp":
@@ -423,7 +421,8 @@ def run(
                     d["peak_rss_mb"] = rss
                 if arm["rt"] == "ke":
                     ke_tokens_by_t[thr] = d.get("tokens", [])
-                    d["text"] = tok.decode(d["tokens"], skip_special_tokens=True).strip()
+                    if "text" not in d:
+                        raise RuntimeError("Kenosis Runtime Whisper output missing in-process decoded 'text'")
                 round_rows[arm["id"]].append(d)
                 print(
                     f"[whisper {thr}t r{rd + 1}] {arm['id']:18s}: {d['total_ms']:7.1f} ms | "
@@ -465,7 +464,8 @@ def run(
         if arm["rt"] == "ke":
             cmd = [
                 str(ke_bin), "--enc", arm["enc"], "--dec", arm["dec"],
-                "--eval-wavs", str(eval_list_path), "--mode", "int8", "--threads", str(n_cpus),
+                "--eval-wavs", str(eval_list_path), "--tokenizer", str(tok_path),
+                "--mode", "int8", "--threads", str(n_cpus),
             ]
         elif arm["rt"] == "wcpp":
             cmd = [str(wcpp_bin), "--model", arm["model"], "--eval-wavs", str(eval_list_path), "--threads", str(n_cpus)]
@@ -491,10 +491,7 @@ def run(
         if rc != 0:
             raise RuntimeError(f"Whisper accuracy arm {arm['id']} failed (rc={rc})")
         d = json.loads(raw.splitlines()[-1])
-        texts = (
-            [tok.decode(t, skip_special_tokens=True).strip() for t in d["clips"]]
-            if "clips" in d else d["texts"]
-        )
+        texts = d["texts"]
         acc_results[arm["id"]] = C.score_transcripts(refs, texts)
         print(
             f"[whisper WER] {arm['id']:18s}: {acc_results[arm['id']]['wer_pct']:5.2f}% "
@@ -533,6 +530,7 @@ def run(
             "language": "en",
             "decoding": "greedy (beam_size=1, temperature=0.0, no timestamps, no context)",
             "same_wav_all_engines": True,
+            "in_process_text_decode_all_engines": True,
             "timing_clip": {
                 "id": timing_clip["id"],
                 "duration_s": audio_s,

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "private_assets": {
     "source_repo": "CoreEpoch/kenosis",
-    "release_tag": "runtime-bench-linux-x64-2026-12-05",
+    "release_tag": "runtime-bench-linux-x64-2026-12-06",
     "archive_name": "kenosis-runtime-bench-linux-x64.tar.gz",
-    "archive_sha256": "e38767316050c50360d9f32fdfb6abb55be6d46fd74fb865133d424e65b71bc0"
+    "archive_sha256": "c633db943584b4c1a54267c337412e2f7350520a9a33149eff9c122c12614666"
   },
   "models": {
     "kokoro-82m": {
@@ -227,7 +227,8 @@
       "upstream_license": "MIT",
       "kenosis_runtime": {
         "binary": "bin/bert_bench",
-        "model_file": "models/bge_small_en_v1_5_kenosis.onnx"
+        "model_file": "models/bge_small_en_v1_5_kenosis.onnx",
+        "alt_model_file": "models/bge_small_en_v1_5_kenosis_alt.onnx"
       },
       "tokenizer_asset": {
         "hf_repo": "BAAI/bge-small-en-v1.5",
