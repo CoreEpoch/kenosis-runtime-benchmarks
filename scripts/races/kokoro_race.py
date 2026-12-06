@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Unified-protocol Kokoro-82M CPU benchmark and WER audit.
 
-Protocol (identical for every runtime):
+Protocol:
   - Fresh isolated subprocess
-  - Load model once (load_ms)
+  - Load model once (load_ms; kokoro_bench times KokoroModel::load_with_config before KokoroState::with_threads)
   - 1 warmup pass on the same IPA phoneme input and bm_george voice vector
-  - 3 timed runs (median reported + all 3 runs_ms recorded)
+  - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample
   - Isolated child peak RSS via /proc/self/status VmHWM (os.wait4 fallback on Linux)
   - Accuracy: LibriSpeech test-clean (CC BY 4.0) sentences synthesized with the
@@ -770,6 +770,7 @@ def run(
             "onnxruntime": C.pkg_version("onnxruntime"),
             "audiocpp_repo": acpp_cfg["source_repo"],
             "audiocpp_commit": acpp_cfg["source_commit"],
+            "espeak_ng": subprocess.check_output(["espeak-ng", "--version"], text=True).splitlines()[0].strip(),
             "wer_scorer": scorer.meta,
         },
         "files": files_meta,

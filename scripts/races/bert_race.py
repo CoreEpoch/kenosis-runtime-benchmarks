@@ -4,15 +4,15 @@
 Supports any CLS/mean-pooled BERT encoder configured in models.json (initial entry:
 BAAI/bge-small-en-v1.5).
 
-Protocol (identical for every runtime):
+Protocol:
   - Fresh isolated subprocess
   - Load model once (load_ms)
   - 1 warmup pass on the exact same tokenized real English inputs
-  - 3 timed runs (median reported + all 3 runs_ms recorded)
+  - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms for Python runtimes; bert_bench reports the median only)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample
   - Isolated child peak RSS via /proc/self/status VmHWM (os.wait4 fallback on Linux)
-  - Accuracy: 64 English sentences scored for cosine similarity and pairwise
-    Pearson/Spearman correlation vs ONNX Runtime FP32
+  - Accuracy: 64 English sentences at sequence length 64 scored for cosine similarity
+    and pairwise Pearson/Spearman correlation vs ONNX Runtime FP32
 
 Copyright 2026 Core Epoch LLC. Licensed under the Apache License, Version 2.0.
 """
@@ -391,6 +391,7 @@ def run(
             "same_real_tokens_all_engines": True,
             "dataset": model_cfg["dataset"]["description"],
             "accuracy_sentences": 64,
+            "accuracy_seq_len": 64,
         },
         "runtimes": {
             "onnxruntime": C.pkg_version("onnxruntime"),

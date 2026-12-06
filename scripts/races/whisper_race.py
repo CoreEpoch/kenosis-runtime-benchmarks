@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Unified-protocol Whisper-small CPU benchmark and LibriSpeech WER audit.
 
-Protocol (identical for every runtime):
+Protocol:
   - Fresh isolated subprocess
-  - Load model once (load_ms)
+  - Load model once (load_ms; whisper_bench emits raw token IDs decoded in the parent harness outside child load_ms, median_ms, and peak_rss_mb)
   - 1 warmup pass on the exact same 16 kHz PCM16 LibriSpeech test-clean WAV
   - 3 timed runs on the exact same WAV (English, greedy beam=1, temperature=0.0,
-    no timestamps, no previous-text context)
+    no timestamps, no previous-text context; median per round in round_medians_ms
+    + final round's 3 runs_ms in last_round_runs_ms)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample
   - Isolated child peak RSS via /proc/self/status VmHWM (os.wait4 fallback on Linux)
   - Accuracy: 25 distinct-speaker LibriSpeech test-clean (CC BY 4.0) human speech clips
@@ -545,6 +546,7 @@ def run(
             "onnxruntime": C.pkg_version("onnxruntime"),
             "openvino": C.pkg_version("openvino"),
             "openvino_genai": C.pkg_version("openvino-genai"),
+            "openvino_tokenizers": C.pkg_version("openvino-tokenizers"),
             "faster_whisper": C.pkg_version("faster-whisper"),
             "ctranslate2": C.pkg_version("ctranslate2"),
             "whisper_normalizer": C.pkg_version("whisper-normalizer"),

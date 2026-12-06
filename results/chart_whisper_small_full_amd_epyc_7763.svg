@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="332" viewBox="0 0 820 332" role="img" aria-label="Whisper-small CPU benchmark">
+<rect width="100%" height="100%" rx="10" fill="#0f172a"/>
+<text x="24" y="32" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="700">Whisper-small: Speech to Text (English, greedy)</text>
+<text x="24" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12">One 16.84 s human speech clip, 2t | AMD EPYC 7763 64-Core Processor (2 vCPUs) | Lower is faster</text>
+<text x="268" y="93" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">faster-whisper (INT8)</text>
+<rect x="280" y="78" width="188.1" height="22" rx="4" fill="#475569"/>
+<text x="476.1" y="93" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">4,628 ms (0.89x)</text>
+<text x="268" y="129" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime (public INT8)</text>
+<rect x="280" y="114" width="195.1" height="22" rx="4" fill="#475569"/>
+<text x="483.1" y="129" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">4,799 ms (0.92x)</text>
+<text x="268" y="165" text-anchor="end" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">Kenosis Runtime + Kenosis .onnx</text>
+<rect x="280" y="150" width="211.9" height="22" rx="4" fill="#38bdf8"/>
+<text x="499.9" y="165" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">5,213 ms (1.0x)</text>
+<text x="268" y="201" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">OpenVINO GenAI (public INT8)</text>
+<rect x="280" y="186" width="244.5" height="22" rx="4" fill="#475569"/>
+<text x="532.5" y="201" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">6,016 ms (1.15x)</text>
+<text x="268" y="237" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + Original (FP32)</text>
+<rect x="280" y="222" width="250.6" height="22" rx="4" fill="#475569"/>
+<text x="538.6" y="237" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">6,164 ms (1.18x)</text>
+<text x="268" y="273" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">whisper.cpp (Q8_0)</text>
+<rect x="280" y="258" width="395.0" height="22" rx="4" fill="#475569"/>
+<text x="683.0" y="273" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">9,717 ms (1.86x)</text>
+<text x="24" y="318" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Core Epoch Kenosis Runtime benchmarks | Measured 2026-12-06 | Fresh process, 1 warmup, 3 timed runs</text>
+</svg>

@@ -2,7 +2,7 @@
 
 The benchmark scripts, configurations, original test sentences (`data/bert_sentences_64.json`), generated SVG charts (`results/chart_*.svg`), result JSON files (`results/result_*.json`), and checksums (`results/SHA256SUMS.txt`) authored by Core Epoch LLC are licensed under the Apache License, Version 2.0 (see `LICENSE`).
 
-The licenses in this repository cover the published repository files only. They grant no rights in Kenosis, Kenosis Runtime, or the private benchmark asset bundle fetched at workflow runtime, which remain proprietary to Core Epoch LLC.
+The licenses in this repository cover the published repository files only. They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries fetched at workflow runtime, which remain proprietary to Core Epoch LLC. The six quantized `.onnx` files in that private benchmark bundle are derived from the upstream Apache-2.0 and MIT models listed in Section 2 below and are not distributed by this repository.
 
 `data/coco_val2017_ccby24.json` redistributes a filtered subset of COCO Consortium annotation metadata under CC BY 4.0 (see Section 1 below), not the root Apache-2.0 license.
 
@@ -78,10 +78,10 @@ Every direct and transitive Python package installed by `.github/workflows/bench
 | Component | Source / Package | Version / Commit | License |
 |---|---|---|---|
 | ONNX Runtime | `onnxruntime` (Microsoft) | `1.32.0` (pinned) | MIT |
-| OpenVINO & OpenVINO GenAI | `openvino`, `openvino-genai` (Intel) | `2026.5.0` / `2026.5.0.0` (pinned) | Apache-2.0 |
+| OpenVINO, OpenVINO GenAI & OpenVINO Tokenizers | `openvino`, `openvino-genai`, `openvino-tokenizers` (Intel) | `2026.5.0` / `2026.5.0.0` (pinned) | Apache-2.0 |
 | faster-whisper & CTranslate2 | `faster-whisper`, `ctranslate2` | `1.2.1` / `4.9.2` (pinned) | MIT |
 | whisper.cpp | `https://github.com/ggml-org/whisper.cpp` | `96ec4d9823e9d0211944172da35f9f29134af990` (`v1.9.6`, pinned) | MIT |
 | audio.cpp | `https://github.com/0xShug0/audio.cpp` | `b913f2e4cfc731eb97712af5545d80f3dbd68cad` (`v0.9.7`, pinned) | Apache-2.0 (Copyright 2026 ShugoAI LLC) |
 | misaki (eSpeak-to-IPA rules adapted in `scripts/races/kokoro_race.py`) | `https://github.com/hexgrad/misaki` (`misaki/espeak.py`) | Adapted by Core Epoch LLC for standalone subprocess use | Apache-2.0 (hexgrad) |
 | whisper-normalizer | `whisper-normalizer` | `1.0.1` (pinned) | MIT |
-| espeak-ng | Ubuntu `espeak-ng` system CLI (invoked strictly as a separate subprocess for IPA text conversion, never linked) | Ubuntu 24.04 package (`1.51` series; exact version logged per run) | GPL-3.0-or-later |
+| espeak-ng | Ubuntu `espeak-ng` system CLI (invoked strictly as a separate subprocess for IPA text conversion, never linked) | Ubuntu 24.04 package (`1.51+dfsg-12build1` in 2026-12-06 runs; logged per run on future runs) | GPL-3.0-or-later |

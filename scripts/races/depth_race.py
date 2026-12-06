@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Unified-protocol Depth-Anything-V2-Small CPU benchmark and COCO accuracy audit.
 
-Protocol (identical for every runtime):
+Protocol:
   - Fresh isolated subprocess
-  - Load model once (load_ms)
+  - Load model once (load_ms; includes DepthState thread-pool/buffer setup for Kenosis Runtime)
   - 1 warmup pass on the exact same 364x364 COCO val2017 image
-  - 3 timed runs (median reported + all 3 runs_ms recorded)
+  - 3 timed runs (median per round in round_medians_ms + final round's 3 runs_ms in last_round_runs_ms)
   - 3 alternating rounds in full scope (round 2 reverses order), 1 round in sample
   - Isolated child peak RSS via /proc/self/status VmHWM (os.wait4 fallback on Linux)
   - Accuracy: 24 COCO val2017 images (tagged in COCO metadata as Flickr Commons
@@ -147,7 +147,7 @@ def ov_worker(args: argparse.Namespace) -> None:
 
 
 def prepare_coco_tensors_subprocess(manifest_path: Path, n_images: int, hw: int, out_dir: Path) -> dict:
-    """Download commercial-safe COCO val2017 JPEGs and write NCHW float32 tensors in a child process."""
+    """Download selected COCO val2017 JPEGs (tagged CC BY 2.0 or Flickr Commons in COCO metadata) and write NCHW float32 tensors in a child process."""
     code = r'''
 import hashlib, json, sys, urllib.request
 from pathlib import Path
@@ -305,14 +305,14 @@ def run(
                 "last_round_runs_ms": rs[-1]["runs_ms"],
                 "fps": round(1000.0 / med, 2),
                 "ratio_vs_kenosis": round(med / ke_med, 2),
-                "load_ms": round(statistics.median(r["load_ms"] for r in rs), 1),
+                "load_ms": round(statistics.median(r["load_ms"] + r.get("state_ms", 0.0) for r in rs), 1),
                 "peak_rss_mb": max(rss_vals) if rss_vals else None,
                 "size_bytes": sz,
                 "size_mb": round(sz / 1e6, 2),
             }
         speed_by_threads[f"{thr}t"] = t_summary
 
-    # Accuracy across the 24 commercial-safe COCO images vs runner's own ORT FP32
+    # Accuracy across the 24 selected COCO val2017 images vs runner's own ORT FP32
     import numpy as np
 
     acc_dir = work_dir / "acc"

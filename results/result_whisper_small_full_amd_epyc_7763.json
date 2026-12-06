@@ -1,0 +1,491 @@
+{
+  "model_id": "whisper-small",
+  "display_name": "Whisper-small",
+  "task": "Speech to Text (English, greedy)",
+  "upstream_repo": "openai/whisper-small",
+  "upstream_license": "MIT (openai/whisper); Apache-2.0 (openai/whisper-small HF card)",
+  "scope": "full",
+  "date_utc": "2026-12-06T01:43:53Z",
+  "github": {
+    "repository": "CoreEpoch/kenosis-runtime-benchmarks",
+    "run_id": "47591725041",
+    "run_attempt": "1",
+    "sha": "da8a6ffae39afc29223a081d4d06aafb9c18f7e3"
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "python": "3.12.16",
+    "logical_cpus": 2,
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "vendor": "AuthenticAMD",
+    "isa_flags_present": [
+      "sse4_2",
+      "avx",
+      "avx2",
+      "fma",
+      "f16c"
+    ],
+    "isa_flags_checked": [
+      "sse4_2",
+      "avx",
+      "avx2",
+      "fma",
+      "f16c",
+      "avx_vnni",
+      "avx512f",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vnni",
+      "avx512_bf16",
+      "amx_int8"
+    ],
+    "isa_flags_source": "/proc/cpuinfo",
+    "has_vnni": false,
+    "affinity_cpus": 2,
+    "mem_total_mb": 7933,
+    "loadavg_start": [
+      2.405,
+      2.574,
+      2.038
+    ]
+  },
+  "parent_rss_before_race_mb": 95.1,
+  "protocol": {
+    "fresh_process": true,
+    "warmup": 1,
+    "runs": 3,
+    "rounds": 3,
+    "alternating_order": true,
+    "threads": [
+      2,
+      1
+    ],
+    "language": "en",
+    "decoding": "greedy (beam_size=1, temperature=0.0, no timestamps, no context)",
+    "same_wav_all_engines": true,
+    "timing_clip": {
+      "id": "6930-75918-0014",
+      "duration_s": 16.84,
+      "sha256": "1386cea0157763a917b46f4881d3f8c139158fb4ae1756098e720aaeba35b13d"
+    },
+    "dataset": "openslr/librispeech_asr (test.clean, CC BY 4.0)",
+    "accuracy_clips": 25,
+    "accuracy_total_duration_s": 263.18
+  },
+  "runtimes": {
+    "onnxruntime": "1.32.0",
+    "openvino": "2026.5.0",
+    "openvino_genai": "2026.5.0.0",
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "whisper_normalizer": "1.0.1",
+    "whisper_cpp_repo": "https://github.com/ggml-org/whisper.cpp.git",
+    "whisper_cpp_commit": "96ec4d9823e9d0211944172da35f9f29134af990"
+  },
+  "files": {
+    "kenosis_encoder": {
+      "file": "whisper_small_encoder_kenosis.onnx",
+      "bytes": 92601266,
+      "sha256": "97e52eafb73680f949692c0396b2017c9288d63841c012a3cd7dc8e16d63977d"
+    },
+    "kenosis_decoder": {
+      "file": "whisper_small_decoder_kenosis.onnx",
+      "bytes": 156676542,
+      "sha256": "a2f6d509cf22fdd1c37988a3bff1c97222dffad7859469d9d18fec91a5d1211c"
+    },
+    "ov_genai_enc_xml": {
+      "file": "openvino_encoder_model.xml",
+      "bytes": 574964,
+      "sha256": "778225a033690a0661cfdfd79352c569e34943754ef394234df8ffb507049430"
+    },
+    "ov_genai_enc_bin": {
+      "file": "openvino_encoder_model.bin",
+      "bytes": 92204656,
+      "sha256": "cb4ce5067a24d0edf1f29ce4ed7162958be9c5efa7f4cc357b23aaac224d736e"
+    },
+    "ov_genai_dec_xml": {
+      "file": "openvino_decoder_model.xml",
+      "bytes": 1092851,
+      "sha256": "d44d10b6ff3ce686f1d24cc932c3a178dde693fc1a4107474ce79aaafe6d33bd"
+    },
+    "ov_genai_dec_bin": {
+      "file": "openvino_decoder_model.bin",
+      "bytes": 154571955,
+      "sha256": "836642928d3354f0f239a45a4166bdd42647cc0e085b7e9d85b303d050e55a3b"
+    },
+    "fw_int8_model": {
+      "file": "model.bin",
+      "bytes": 483546902,
+      "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+    },
+    "wcpp_q8_0": {
+      "file": "ggml-small-q8_0.bin",
+      "bytes": 264464607,
+      "sha256": "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f"
+    },
+    "ort_int8_enc": {
+      "file": "encoder_model_int8.onnx",
+      "bytes": 92326127,
+      "sha256": "2601c9eb2d345c5916d4576d36f663a7c96589740fb2273828c48c3fc2c7db75"
+    },
+    "ort_int8_dec": {
+      "file": "decoder_model_merged_int8.onnx",
+      "bytes": 156750845,
+      "sha256": "ec07c3cbb64172c39791e26ee870a65ac22b458c36722bfe2776b3dbf741e0c9"
+    },
+    "ort_fp32_enc": {
+      "file": "encoder_model.onnx",
+      "bytes": 352825870,
+      "sha256": "b37cd6625dc36f9178ec7539a1876b9680ea26a910097e092be39dc766320c7b"
+    },
+    "ort_fp32_dec": {
+      "file": "decoder_model_merged.onnx",
+      "bytes": 615324301,
+      "sha256": "6ed5e35feaba79ad2e89b368ddc7b4ddaa3c00b4c37a664375d3428a76fecc6a"
+    }
+  },
+  "summary": {
+    "2t": {
+      "kenosis_runtime": {
+        "label": "Kenosis Runtime + Kenosis .onnx",
+        "median_ms": 5213.09,
+        "round_medians_ms": [
+          5221.33,
+          5213.09,
+          5200.87
+        ],
+        "last_round_runs_ms": [
+          5208.01,
+          5195.6,
+          5200.87
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.23,
+        "ratio_vs_kenosis": 1.0,
+        "load_ms": 1083.1,
+        "peak_rss_mb": 551.4,
+        "size_bytes": 249277808,
+        "size_mb": 249.28
+      },
+      "ov_genai_int8": {
+        "label": "OpenVINO GenAI (public INT8)",
+        "median_ms": 6015.92,
+        "round_medians_ms": [
+          6002.34,
+          6021.44,
+          6015.92
+        ],
+        "last_round_runs_ms": [
+          6025.19,
+          6015.92,
+          6010.48
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 2.8,
+        "ratio_vs_kenosis": 1.15,
+        "load_ms": 991.8,
+        "peak_rss_mb": 721.8,
+        "size_bytes": 248444426,
+        "size_mb": 248.44
+      },
+      "fw_int8": {
+        "label": "faster-whisper (INT8)",
+        "median_ms": 4628.06,
+        "round_medians_ms": [
+          4626.36,
+          4628.06,
+          4683.98
+        ],
+        "last_round_runs_ms": [
+          4660.3,
+          4683.98,
+          4720.86
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.64,
+        "ratio_vs_kenosis": 0.89,
+        "load_ms": 1033.6,
+        "peak_rss_mb": 626.6,
+        "size_bytes": 483546902,
+        "size_mb": 483.55
+      },
+      "wcpp_q8_0": {
+        "label": "whisper.cpp (Q8_0)",
+        "median_ms": 9717.43,
+        "round_medians_ms": [
+          9739.13,
+          9687.43,
+          9717.43
+        ],
+        "last_round_runs_ms": [
+          9746.49,
+          9697.04,
+          9717.43
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 1.73,
+        "ratio_vs_kenosis": 1.86,
+        "load_ms": 207.0,
+        "peak_rss_mb": 420.7,
+        "size_bytes": 264464607,
+        "size_mb": 264.46
+      },
+      "ort_int8": {
+        "label": "ONNX Runtime (public INT8)",
+        "median_ms": 4799.33,
+        "round_medians_ms": [
+          4873.06,
+          4773.83,
+          4799.33
+        ],
+        "last_round_runs_ms": [
+          4799.33,
+          4785.69,
+          4831.53
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.51,
+        "ratio_vs_kenosis": 0.92,
+        "load_ms": 1088.3,
+        "peak_rss_mb": 1048.1,
+        "size_bytes": 249076972,
+        "size_mb": 249.08
+      },
+      "ort_fp32": {
+        "label": "ONNX Runtime + Original (FP32)",
+        "median_ms": 6164.22,
+        "round_medians_ms": [
+          6184.32,
+          6107.64,
+          6164.22
+        ],
+        "last_round_runs_ms": [
+          6211.29,
+          6139.71,
+          6164.22
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 2.73,
+        "ratio_vs_kenosis": 1.18,
+        "load_ms": 2767.5,
+        "peak_rss_mb": 2624.4,
+        "size_bytes": 968150171,
+        "size_mb": 968.15
+      }
+    },
+    "1t": {
+      "kenosis_runtime": {
+        "label": "Kenosis Runtime + Kenosis .onnx",
+        "median_ms": 5447.68,
+        "round_medians_ms": [
+          5447.68,
+          5436.88,
+          5462.31
+        ],
+        "last_round_runs_ms": [
+          5478.0,
+          5462.31,
+          5445.07
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.09,
+        "ratio_vs_kenosis": 1.0,
+        "load_ms": 1087.8,
+        "peak_rss_mb": 551.3,
+        "size_bytes": 249277808,
+        "size_mb": 249.28
+      },
+      "ov_genai_int8": {
+        "label": "OpenVINO GenAI (public INT8)",
+        "median_ms": 6026.7,
+        "round_medians_ms": [
+          6119.33,
+          6026.7,
+          6003.9
+        ],
+        "last_round_runs_ms": [
+          5999.97,
+          6009.93,
+          6003.9
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 2.79,
+        "ratio_vs_kenosis": 1.11,
+        "load_ms": 991.0,
+        "peak_rss_mb": 721.8,
+        "size_bytes": 248444426,
+        "size_mb": 248.44
+      },
+      "fw_int8": {
+        "label": "faster-whisper (INT8)",
+        "median_ms": 5196.03,
+        "round_medians_ms": [
+          5179.67,
+          5220.09,
+          5196.03
+        ],
+        "last_round_runs_ms": [
+          5199.73,
+          5179.22,
+          5196.03
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.24,
+        "ratio_vs_kenosis": 0.95,
+        "load_ms": 956.3,
+        "peak_rss_mb": 625.3,
+        "size_bytes": 483546902,
+        "size_mb": 483.55
+      },
+      "wcpp_q8_0": {
+        "label": "whisper.cpp (Q8_0)",
+        "median_ms": 10782.49,
+        "round_medians_ms": [
+          10846.76,
+          10773.89,
+          10782.49
+        ],
+        "last_round_runs_ms": [
+          10784.85,
+          10782.49,
+          10777.81
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 1.56,
+        "ratio_vs_kenosis": 1.98,
+        "load_ms": 209.3,
+        "peak_rss_mb": 420.4,
+        "size_bytes": 264464607,
+        "size_mb": 264.46
+      },
+      "ort_int8": {
+        "label": "ONNX Runtime (public INT8)",
+        "median_ms": 4677.37,
+        "round_medians_ms": [
+          4677.37,
+          4719.43,
+          4668.51
+        ],
+        "last_round_runs_ms": [
+          4668.51,
+          4693.76,
+          4651.43
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 3.6,
+        "ratio_vs_kenosis": 0.86,
+        "load_ms": 1060.1,
+        "peak_rss_mb": 1047.1,
+        "size_bytes": 249076972,
+        "size_mb": 249.08
+      },
+      "ort_fp32": {
+        "label": "ONNX Runtime + Original (FP32)",
+        "median_ms": 6267.31,
+        "round_medians_ms": [
+          6257.57,
+          6267.31,
+          6281.21
+        ],
+        "last_round_runs_ms": [
+          6386.4,
+          6253.52,
+          6281.21
+        ],
+        "audio_s": 16.84,
+        "x_real_time": 2.69,
+        "ratio_vs_kenosis": 1.15,
+        "load_ms": 2750.2,
+        "peak_rss_mb": 2649.0,
+        "size_bytes": 968150171,
+        "size_mb": 968.15
+      }
+    }
+  },
+  "thread_token_parity": true,
+  "accuracy_librispeech": {
+    "kenosis_runtime": {
+      "n_clips": 25,
+      "wer_pct": 2.42,
+      "word_errors": "17/703",
+      "errors": 17,
+      "ref_words": 703,
+      "sub": 15,
+      "del": 2,
+      "ins": 0,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 3.13,
+      "simple_norm_errors": "22/703"
+    },
+    "ov_genai_int8": {
+      "n_clips": 25,
+      "wer_pct": 2.13,
+      "word_errors": "15/703",
+      "errors": 15,
+      "ref_words": 703,
+      "sub": 14,
+      "del": 1,
+      "ins": 0,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 2.84,
+      "simple_norm_errors": "20/703"
+    },
+    "fw_int8": {
+      "n_clips": 25,
+      "wer_pct": 1.99,
+      "word_errors": "14/703",
+      "errors": 14,
+      "ref_words": 703,
+      "sub": 13,
+      "del": 1,
+      "ins": 0,
+      "exact_clips": "16/25",
+      "simple_norm_wer_pct": 2.84,
+      "simple_norm_errors": "20/703"
+    },
+    "wcpp_q8_0": {
+      "n_clips": 25,
+      "wer_pct": 2.13,
+      "word_errors": "15/703",
+      "errors": 15,
+      "ref_words": 703,
+      "sub": 14,
+      "del": 1,
+      "ins": 0,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 2.84,
+      "simple_norm_errors": "20/703"
+    },
+    "ort_int8": {
+      "n_clips": 25,
+      "wer_pct": 3.56,
+      "word_errors": "25/703",
+      "errors": 25,
+      "ref_words": 703,
+      "sub": 18,
+      "del": 6,
+      "ins": 1,
+      "exact_clips": "13/25",
+      "simple_norm_wer_pct": 4.41,
+      "simple_norm_errors": "31/703"
+    },
+    "ort_fp32": {
+      "n_clips": 25,
+      "wer_pct": 2.13,
+      "word_errors": "15/703",
+      "errors": 15,
+      "ref_words": 703,
+      "sub": 14,
+      "del": 1,
+      "ins": 0,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 2.84,
+      "simple_norm_errors": "20/703"
+    }
+  }
+}

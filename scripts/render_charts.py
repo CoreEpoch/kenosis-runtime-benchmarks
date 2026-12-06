@@ -8,10 +8,15 @@ Copyright 2026 Core Epoch LLC. Licensed under the Apache License, Version 2.0.
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, ROUND_HALF_UP
 import html
 import json
 import sys
 from pathlib import Path
+
+
+def _fmt_2dp(val: float) -> str:
+    return str(Decimal(str(val)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float, bool]]]:
@@ -27,8 +32,13 @@ def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float
         tkey = sorted(summary.keys(), key=lambda s: int(s.rstrip("t")), reverse=True)[0]
         arms = summary[tkey]
         if mid == "kokoro-82m":
-            audio_s = next(iter(arms.values())).get("audio_s", "")
-            subtitle_job = f"One {audio_s} s spoken line, {tkey}"
+            durs = [float(v["audio_s"]) for v in arms.values() if v.get("audio_s") is not None]
+            if durs:
+                lo, hi = min(durs), max(durs)
+                span = f"{_fmt_2dp(lo)} to {_fmt_2dp(hi)} s" if abs(hi - lo) >= 0.005 else f"{_fmt_2dp(lo)} s"
+            else:
+                span = ""
+            subtitle_job = f"One {span} spoken line, {tkey}"
         elif mid == "whisper-small":
             audio_s = next(iter(arms.values())).get("audio_s", "")
             subtitle_job = f"One {audio_s} s human speech clip, {tkey}"
