@@ -129,10 +129,11 @@ def main() -> None:
 
     # Write SHA256SUMS.txt covering every generated output file
     checksum_lines = []
+    prefix = "results/" if out_dir.name == "results" else ""
     for p in sorted(out_dir.iterdir()):
         if p.is_file() and p.name != "SHA256SUMS.txt":
-            checksum_lines.append(f"{C.sha256(p)}  {p.name}")
-    (out_dir / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+            checksum_lines.append(f"{C.sha256(p)}  {prefix}{p.name}")
+    (out_dir / "SHA256SUMS.txt").write_bytes(("\n".join(checksum_lines) + "\n").encode("utf-8"))
     print(f"\nWrote SHA256SUMS.txt ({len(checksum_lines)} entries)", flush=True)
 
 

@@ -2,7 +2,7 @@
 
 The benchmark scripts, configurations, original test sentences (`data/bert_sentences_64.json`), generated SVG charts (`results/chart_*.svg`), result JSON files (`results/result_*.json`), and checksums (`results/SHA256SUMS.txt`) authored by Core Epoch LLC are licensed under the Apache License, Version 2.0 (see `LICENSE`).
 
-The licenses in this repository cover the published repository files only. They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries fetched at workflow runtime, which remain proprietary to Core Epoch LLC. The seven quantized `.onnx` files in that private benchmark bundle are derived from the upstream Apache-2.0 and MIT models listed in Section 2 below and are not distributed by this repository.
+The licenses in this repository cover the published repository files only. They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries fetched at workflow runtime, which remain proprietary to Core Epoch LLC. The seven Kenosis `.onnx` files in that private benchmark bundle are derived from the upstream Apache-2.0 and MIT models listed in Section 2 below and are not distributed by this repository.
 
 `data/coco_val2017_ccby24.json` redistributes a filtered subset of COCO Consortium annotation metadata under CC BY 4.0 (see Section 1 below), not the root Apache-2.0 license.
 

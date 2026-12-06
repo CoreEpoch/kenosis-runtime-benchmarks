@@ -15,11 +15,21 @@ import sys
 from pathlib import Path
 
 
+def _fmt_0dp(val: float) -> str:
+    return f"{int(Decimal(str(val)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
+
+
 def _fmt_2dp(val: float) -> str:
     return str(Decimal(str(val)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float, bool]]]:
+def _ranges_overlap(r1: list[float], r2: list[float]) -> bool:
+    if not r1 or not r2:
+        return False
+    return max(min(r1), min(r2)) <= min(max(r1), max(r2))
+
+
+def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float, bool, bool]]]:
     summary = result["summary"]
     mid = result["model_id"]
     if mid == "bge-small-en-v1.5":
@@ -45,10 +55,16 @@ def _pick_headline_arms(result: dict) -> tuple[str, list[tuple[str, float, float
         else:
             subtitle_job = f"One 364x364 image, {tkey}"
 
-    rows = []
+    raw_rows = []
     for arm_id, v in arms.items():
-        rows.append((v["label"], float(v["median_ms"]), float(v["ratio_vs_kenosis"]), arm_id == "kenosis_runtime"))
-    rows.sort(key=lambda r: r[1])
+        rm = [float(x) for x in (v.get("round_medians_ms") or [])]
+        raw_rows.append((arm_id, v["label"], float(v["median_ms"]), float(v["ratio_vs_kenosis"]), arm_id == "kenosis_runtime", rm))
+    raw_rows.sort(key=lambda r: r[2])
+
+    rows = []
+    for i, (arm_id, label, ms, ratio, is_ke, rm_i) in enumerate(raw_rows):
+        tied = any(i != j and _ranges_overlap(rm_i, raw_rows[j][5]) for j in range(len(raw_rows)))
+        rows.append((label, ms, ratio, is_ke, tied))
     return subtitle_job, rows
 
 
@@ -58,9 +74,9 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
     n_cpu = result["machine"].get("logical_cpus") or ""
     date_s = str(result.get("date_utc", ""))[:10]
 
-    width = 820
+    width = 860
     left_pad = 280
-    right_pad = 145
+    right_pad = 195
     top_pad = 78
     row_h = 36
     bar_h = 22
@@ -76,14 +92,15 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
         f'<text x="24" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12">{html.escape(subtitle_job)} | {html.escape(proc)} ({n_cpu} vCPUs) | Lower is faster</text>',
     ]
 
-    for idx, (label, ms, ratio, is_ke) in enumerate(rows):
+    for idx, (label, ms, ratio, is_ke, tied) in enumerate(rows):
         y = top_pad + idx * row_h
         bar_w = max(4.0, (ms / max_val) * plot_w)
         fill = "#38bdf8" if is_ke else "#475569"
         txt_col = "#f8fafc" if is_ke else "#cbd5e1"
         fw = "700" if is_ke else "400"
-        val_txt = f"{ms:.2f} ms" if ms < 100 else f"{ms:,.0f} ms"
-        ratio_txt = "1.0x" if is_ke else f"{ratio:.2f}x"
+        val_txt = f"{_fmt_2dp(ms)} ms" if ms < 100 else f"{_fmt_0dp(ms)} ms"
+        ratio_txt = "1.0x" if is_ke else f"{_fmt_2dp(ratio)}x"
+        paren_txt = f"{ratio_txt}, tied" if tied else ratio_txt
         parts.append(
             f'<text x="{left_pad - 12}" y="{y + 15}" text-anchor="end" fill="{txt_col}" '
             f'font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" '
@@ -95,7 +112,7 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
         parts.append(
             f'<text x="{left_pad + bar_w + 8:.1f}" y="{y + 15}" fill="{txt_col}" '
             f'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" '
-            f'font-size="12" font-weight="{fw}">{html.escape(val_txt)} ({html.escape(ratio_txt)})</text>'
+            f'font-size="12" font-weight="{fw}">{html.escape(val_txt)} ({html.escape(paren_txt)})</text>'
         )
 
     footer = f"Core Epoch Kenosis Runtime benchmarks | Measured {date_s} | Fresh process, 1 warmup, 3 timed runs"
