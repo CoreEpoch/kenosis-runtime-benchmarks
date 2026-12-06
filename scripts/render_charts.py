@@ -104,7 +104,7 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
     )
     parts.append("</svg>\n")
     svg_path.parent.mkdir(parents=True, exist_ok=True)
-    svg_path.write_text("\n".join(parts), encoding="utf-8")
+    svg_path.write_bytes(("\n".join(parts)).encode("utf-8"))
 
 
 def main() -> None:
