@@ -49,14 +49,14 @@ numpy==2.4.4 \
     --hash=sha256:81f4a14bee47aec54f883e0cad2d73986640c1590eb9bfaaba7ad17394481e6e  # numpy-2.4.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 onnxruntime==1.32.0 \
     --hash=sha256:99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8  # onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl
-openvino==2026.5.0 \
-    --hash=sha256:8b179ce58daa77b753e9fd50ca3029c9bbdf0bda073362bdd572bbaab39f6b68  # openvino-2026.5.0-23836-cp312-cp312-manylinux_2_28_x86_64.whl
-openvino-genai==2026.5.0.0 \
-    --hash=sha256:1bd0809778c482c9a0d6dcd3480d55961b7339e463425769f28a58a736a23a59  # openvino_genai-2026.5.0.0-2866-cp312-cp312-manylinux_2_28_x86_64.whl
+openvino==2026.5.1 \
+    --hash=sha256:e5861b1d6cc8ad199fe47700a5fe30b181d33363c8ad01663ee76f414b558d00  # openvino-2026.5.1-23908-cp312-cp312-manylinux_2_28_x86_64.whl
+openvino-genai==2026.5.1.0 \
+    --hash=sha256:4d1e409ffbc0bf5013011ae21cec1c709c64827739160f13e20bb9d40d3ea164  # openvino_genai-2026.5.1.0-2906-cp312-cp312-manylinux_2_28_x86_64.whl
 openvino-telemetry==2026.5.1 \
     --hash=sha256:84f5bebf40a70fd442c78fdd7b2c62087cee05594610c538c85917819a6a65cf  # openvino_telemetry-2026.5.1-py3-none-any.whl
-openvino-tokenizers==2026.5.0.0 \
-    --hash=sha256:1ee33d81c67272b21bbb7146142cb1d5d7b69ab58ff30240927cc4d245503d46  # openvino_tokenizers-2026.5.0.0-py3-none-manylinux_2_28_x86_64.whl
+openvino-tokenizers==2026.5.1.0 \
+    --hash=sha256:dfd4801accf119134a7edc6706b7f35e62784efabcebc1a98a7577eaba5288d7  # openvino_tokenizers-2026.5.1.0-py3-none-manylinux_2_28_x86_64.whl
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2  # packaging-26.4-py3-none-any.whl
 pillow==13.0.0 \

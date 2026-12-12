@@ -69,9 +69,9 @@
           "full_only": true
         },
         "audiocpp_q8_0": {
-          "runtime": "audio.cpp v0.9.7 (native CPU)",
+          "runtime": "audio.cpp v0.9.8 (native CPU)",
           "source_repo": "https://github.com/0xShug0/audio.cpp.git",
-          "source_commit": "b913f2e4cfc731eb97712af5545d80f3dbd68cad",
+          "source_commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",
           "source_license": "Apache-2.0",
           "hf_repo": "audio-cpp/audio.cpp-gguf",
           "hf_revision": "680397a54fcb7164b8bbcbb6c124b15f225f0806",
@@ -108,7 +108,7 @@
       },
       "rivals": {
         "ov_genai_int8": {
-          "runtime": "openvino-genai==2026.5.0.0",
+          "runtime": "openvino-genai==2026.5.1.0",
           "hf_repo": "OpenVINO/whisper-small-int8-ov",
           "hf_revision": "5b831719e093f86e1970be663e524fe001489f9b",
           "license": "Apache-2.0",
@@ -202,14 +202,14 @@
       },
       "rivals": {
         "ort_fp32": {
-          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.1",
           "hf_repo": "onnx-community/depth-anything-v2-small",
           "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
           "hf_file": "onnx/model.onnx",
           "license": "Apache-2.0"
         },
         "ort_public_uint8": {
-          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.1",
           "hf_repo": "onnx-community/depth-anything-v2-small",
           "hf_revision": "4472b7362082ad9968fee890ca0f1e5aca36b93d",
           "hf_file": "onnx/model_uint8.onnx",
@@ -250,7 +250,7 @@
       },
       "rivals": {
         "ort_fp32": {
-          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.0",
+          "runtime": "onnxruntime==1.32.0 / openvino==2026.5.1",
           "hf_repo": "BAAI/bge-small-en-v1.5",
           "hf_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
           "hf_file": "onnx/model.onnx",
