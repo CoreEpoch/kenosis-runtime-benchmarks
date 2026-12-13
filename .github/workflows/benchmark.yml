@@ -1,4 +1,5 @@
 name: Run CPU Benchmarks
+run-name: "${{ inputs.model }} (${{ inputs.scope }})"
 
 # Manual workflow_dispatch ONLY.
 # Never uses pull_request, pull_request_target, workflow_run, push, or schedule triggers.
