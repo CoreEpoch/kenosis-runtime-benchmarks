@@ -114,7 +114,7 @@ Text embedding model (`BAAI/bge-small-en-v1.5`, MIT), with 39,409,442 downloads 
 - **Alternating rounds:** Full runs execute three alternating rounds (round two reverses engine order) and report the median across rounds. Entries in a chart or table whose three round timings overlap are marked tied.
 - **Hardware disclosure:** Every result JSON logs the CPU model, logical CPU count, `/proc/cpuinfo` flags, compared runtime versions, and model file SHA-256 hashes. The private asset release tag and archive SHA-256 are pinned in [`models.json`](models.json).
 - **Dependency pinning:** Every direct and transitive Python package is pinned to an exact version and SHA-256 wheel hash in [`requirements.txt`](requirements.txt) and installed with `pip install --require-hashes --only-binary=:all:`.
-- **Verification:** Verify committed results from the repository root with `sha256sum -c results/SHA256SUMS.txt`. Every committed result JSON and SVG chart carries a GitHub Artifact Attestation recorded in Sigstore's Rekor transparency log, verifiable with `gh attestation verify results/<file> --owner CoreEpoch`.
+- **Verification:** Verify committed results from the repository root with `sha256sum -c results/SHA256SUMS.txt`. Every committed result JSON carries a GitHub Artifact Attestation recorded in Sigstore's Rekor transparency log, verifiable with `gh attestation verify results/<file> --owner CoreEpoch`.
 
 ## Pinned Runtimes and Licenses
 
