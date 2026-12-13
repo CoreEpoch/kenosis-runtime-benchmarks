@@ -9,9 +9,9 @@ run-name: "${{ inputs.model }} (${{ inputs.scope }})"
 #     and SHA-256 wheel hash in requirements.txt and installed with
 #     `pip install --require-hashes --only-binary=:all:`.
 #   - Compiled Kenosis Runtime benchmark binaries and pre-quantized .onnx files are
-#     fetched from a private pre-release of CoreEpoch/kenosis using a read-only
-#     fine-grained PAT (secrets.KENOSIS_BENCH_ASSETS_TOKEN, Contents: Read-only on
-#     CoreEpoch/kenosis only).
+#     fetched from a private asset-only pre-release of CoreEpoch/kenosis-bench-assets
+#     using a read-only fine-grained PAT (secrets.KENOSIS_BENCH_ASSETS_TOKEN,
+#     Contents: Read-only on CoreEpoch/kenosis-bench-assets only).
 #   - Private assets are extracted exclusively to $RUNNER_TEMP/_private_runtime,
 #     never written inside $GITHUB_WORKSPACE, never cached, never uploaded, and
 #     deleted in an if: always() step BEFORE artifact upload and attestation.

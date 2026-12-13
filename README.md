@@ -51,6 +51,6 @@ gh attestation verify results/result_kokoro_82m_full_amd_epyc_9v74.json --owner 
 
 ## Limits and Licenses
 
-- Linux x64 only (no ARM binary yet). Kenosis Runtime source code and compiled binaries remain private in `CoreEpoch/kenosis`.
+- Linux x64 only (no ARM binary yet). Kenosis Runtime source code and compiled binaries remain private.
 - Full 1-thread timings, batch-16 timings, peak RAM, load times, accuracy, protocol, and compared runtime versions: [DETAILS.md](DETAILS.md).
 - Published repository files are licensed under [Apache-2.0](LICENSE) (except the filtered COCO metadata subset under CC BY 4.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). These licenses grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries.

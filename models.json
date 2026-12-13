@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "private_assets": {
-    "source_repo": "CoreEpoch/kenosis",
+    "source_repo": "CoreEpoch/kenosis-bench-assets",
     "release_tag": "runtime-bench-linux-x64-2026-12-06",
     "archive_name": "kenosis-runtime-bench-linux-x64.tar.gz",
     "archive_sha256": "c633db943584b4c1a54267c337412e2f7350520a9a33149eff9c122c12614666"
