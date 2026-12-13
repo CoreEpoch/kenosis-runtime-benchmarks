@@ -6,7 +6,7 @@ This repository runs head-to-head CPU benchmarks on public 4-vCPU GitHub-hosted 
 
 ## 4-Thread Summary
 
-Every committed 4-vCPU run on commit `92d1d3c` (`2026-12-12` to `2026-12-13 UTC`), including machines where another runtime leads (click any model for its attested JSON; ORT = ONNX Runtime, OV = OpenVINO):
+Every committed 4-vCPU run on commit `92d1d3c` (click any model for its attested JSON; ORT = ONNX Runtime, OV = OpenVINO):
 
 | Model | Processor | Kenosis Runtime | vs ORT FP32 | Original FP32 (ORT) | Fastest other runtime |
 |---|---|---:|---:|---:|---|

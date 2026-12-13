@@ -4,16 +4,6 @@
 
 Every committed 4-vCPU result on commit `92d1d3c` (`2026-12-12` to `2026-12-13 UTC`) is detailed below. On Depth-Anything-V2-Small (31.6 MB) and BGE-small-en-v1.5 (34.4 MB), the same Kenosis `.onnx` file runs on CPU in both ONNX Runtime and OpenVINO.
 
-## Overview
-
-| Model | Processor | Fastest (4 threads) | Lowest peak RAM (4t) | Fastest load (4t) |
-|---|---|---|---|---|
-| Kokoro-82M | AMD EPYC 9V74 (VNNI) | Kenosis Runtime | Kenosis Runtime | Kenosis Runtime |
-| Kokoro-82M | AMD EPYC 7763 (no VNNI) | ONNX Runtime (Kenosis `.onnx`) | Kenosis Runtime | Kenosis Runtime |
-| Whisper-small | Intel Xeon Platinum 8573C (VNNI) | Kenosis Runtime | whisper.cpp | whisper.cpp |
-| Depth-Anything-V2-Small | AMD EPYC 9V74 (VNNI) | Kenosis Runtime | Kenosis Runtime | Kenosis Runtime |
-| BGE-small-en-v1.5 (1x128) | Intel Xeon 6975P-C (VNNI and AMX) | OpenVINO (34.4 MB Kenosis file) | Kenosis Runtime | Kenosis Runtime |
-
 ## Kokoro-82M
 
 Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloads in 30 days on Hugging Face (checked 2026-12-12 UTC).
@@ -48,7 +38,9 @@ Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloa
 
 ## Whisper-small
 
-Speech-to-text model (`openai/whisper-small` and `Systran/faster-whisper-small`), with 4,881,161 and 9,155,105 downloads in 30 days on Hugging Face (checked 2026-12-12 UTC).
+Speech-to-text model (30-day Hugging Face downloads as of 2026-12-12 UTC):
+- `openai/whisper-small`: 4,881,161
+- `Systran/faster-whisper-small`: 9,155,105
 
 ### Intel Xeon Platinum 8573C (VNNI)
 
@@ -63,7 +55,7 @@ Speech-to-text model (`openai/whisper-small` and `Systran/faster-whisper-small`)
 
 - **Machine:** `INTEL(R) XEON(R) PLATINUM 8573C` (4 vCPUs, `avx512_vnni`), measured 2026-12-12 UTC in run `49037854254` ([result JSON](results/result_whisper_small_full_intel_xeon_platinum_8573c.json)).
 - **Input:** One 16.84 s recorded speech WAV clip (`6930-75918-0014`, LibriSpeech `test-clean`, CC BY 4.0). Every engine runs English greedy decoding (`beam_size=1`, no timestamps).
-- **Accuracy, decode, and size:** WER is measured over 25 LibriSpeech `test-clean` clips (703 words). Sizes sum model weights only (`faster-whisper` stores FP16 on disk; `whisper.cpp` bundles its tokenizer). External tokenizer files add 2.5 to 2.7 MB, or 8.3 MB with OpenVINO's source files. Every runtime loads its tokenizer and decodes text inside its timed process (`whisper.cpp` sets its thread count when decoding starts, after model load). On the 16.84 s timing clip, Kenosis Runtime produces identical tokens at 1 and 4 threads.
+- **Accuracy, decode, and size:** WER is measured over 25 LibriSpeech `test-clean` clips (703 words). Sizes sum model weights only (`faster-whisper` stores FP16 on disk; `whisper.cpp` bundles its tokenizer). External tokenizer files add about 2.6 MB (8.3 MB with OpenVINO's source files). Every runtime loads its tokenizer and decodes text inside its timed process (`whisper.cpp` sets its thread count when decoding starts, after model load). On the 16.84 s timing clip, Kenosis Runtime produces identical tokens at 1 and 4 threads.
 
 ## Depth-Anything-V2-Small
 
