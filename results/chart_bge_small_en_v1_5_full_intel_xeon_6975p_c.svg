@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="404" viewBox="0 0 860 404" role="img" aria-label="BGE-small-en-v1.5 CPU benchmark">
+<rect width="100%" height="100%" rx="10" fill="#0f172a"/>
+<text x="24" y="32" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" font-weight="700">BGE-small-en-v1.5: Text Embeddings (128 tokens)</text>
+<text x="24" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12">1 x 128 tokens, 4t | Intel(R) Xeon(R) 6975P-C (4 vCPUs) | Lower is faster</text>
+<text x="268" y="93" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">OpenVINO + Kenosis .onnx (34.4 MB)</text>
+<rect x="280" y="78" width="88.7" height="22" rx="4" fill="#475569"/>
+<text x="376.7" y="93" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">5.47 ms (0.54x)</text>
+<text x="268" y="129" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">OpenVINO + Original (FP32)</text>
+<rect x="280" y="114" width="98.4" height="22" rx="4" fill="#475569"/>
+<text x="386.4" y="129" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">6.07 ms (0.59x)</text>
+<text x="268" y="165" text-anchor="end" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">Kenosis Runtime + Kenosis .onnx</text>
+<rect x="280" y="150" width="165.5" height="22" rx="4" fill="#38bdf8"/>
+<text x="453.5" y="165" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">10.21 ms (1.0x)</text>
+<text x="268" y="201" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + Xenova quantized</text>
+<rect x="280" y="186" width="196.0" height="22" rx="4" fill="#475569"/>
+<text x="484.0" y="201" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">12.09 ms (1.18x)</text>
+<text x="268" y="237" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + public INT8 (Xenova)</text>
+<rect x="280" y="222" width="201.6" height="22" rx="4" fill="#475569"/>
+<text x="489.6" y="237" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">12.43 ms (1.22x)</text>
+<text x="268" y="273" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + Kenosis .onnx (34.4 MB)</text>
+<rect x="280" y="258" width="222.0" height="22" rx="4" fill="#475569"/>
+<text x="510.0" y="273" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">13.69 ms (1.34x)</text>
+<text x="268" y="309" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + Original (FP32)</text>
+<rect x="280" y="294" width="372.1" height="22" rx="4" fill="#475569"/>
+<text x="660.1" y="309" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">22.95 ms (2.25x)</text>
+<text x="268" y="345" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">ONNX Runtime + Qdrant optimized</text>
+<rect x="280" y="330" width="385.0" height="22" rx="4" fill="#475569"/>
+<text x="673.0" y="345" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400">23.75 ms (2.33x)</text>
+<text x="24" y="390" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Core Epoch Kenosis Runtime benchmarks | Measured 2026-12-12 | Fresh process, 1 warmup, 3 timed runs</text>
+</svg>

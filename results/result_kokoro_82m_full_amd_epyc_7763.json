@@ -1,0 +1,464 @@
+{
+  "model_id": "kokoro-82m",
+  "display_name": "Kokoro-82M",
+  "task": "Text to Speech (24 kHz)",
+  "upstream_repo": "hexgrad/Kokoro-82M",
+  "upstream_license": "Apache-2.0",
+  "scope": "full",
+  "date_utc": "2026-12-13T00:18:14Z",
+  "github": {
+    "repository": "CoreEpoch/kenosis-runtime-benchmarks",
+    "run_id": "49041656695",
+    "run_attempt": "1",
+    "sha": "92d1d3ceaf54aa0534153ad53b6bf77c6e342f3e"
+  },
+  "machine": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "python": "3.12.16",
+    "logical_cpus": 4,
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "vendor": "AuthenticAMD",
+    "isa_flags_present": [
+      "sse4_2",
+      "avx",
+      "avx2",
+      "fma",
+      "f16c"
+    ],
+    "isa_flags_checked": [
+      "sse4_2",
+      "avx",
+      "avx2",
+      "fma",
+      "f16c",
+      "avx_vnni",
+      "avx512f",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vnni",
+      "avx512_bf16",
+      "amx_int8"
+    ],
+    "isa_flags_source": "/proc/cpuinfo",
+    "has_vnni": false,
+    "affinity_cpus": 4,
+    "mem_total_mb": 15984,
+    "loadavg_start": [
+      4.946,
+      5.219,
+      4.226
+    ]
+  },
+  "parent_rss_before_race_mb": 88.7,
+  "protocol": {
+    "fresh_process": true,
+    "warmup": 1,
+    "runs": 3,
+    "rounds": 3,
+    "alternating_order": true,
+    "threads": [
+      1,
+      4
+    ],
+    "voice": "bm_george",
+    "same_ipa_phonemes_all_engines": true,
+    "timing_text": "When the morning train finally reached the old station, the passengers stepped onto the platform and walked slowly toward the warm lights of the town.",
+    "timing_text_license": "Apache-2.0 (Core Epoch LLC)",
+    "accuracy_dataset": "openslr/librispeech_asr (test.clean, CC BY 4.0)",
+    "accuracy_sentences": 25
+  },
+  "runtimes": {
+    "onnxruntime": "1.32.0",
+    "audiocpp_repo": "https://github.com/0xShug0/audio.cpp.git",
+    "audiocpp_commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",
+    "espeak_ng": "eSpeak NG text-to-speech: 1.51  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+    "wer_scorer": {
+      "recognizer": "faster-whisper base.en",
+      "hf_repo": "Systran/faster-whisper-base.en",
+      "hf_revision": "3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.9.2",
+      "whisper_normalizer": "1.0.1",
+      "compute_type": "float32",
+      "cpu_threads": 4,
+      "beam_size": 5
+    }
+  },
+  "files": {
+    "kenosis_onnx": {
+      "file": "kokoro_82m_kenosis.onnx",
+      "bytes": 82750735,
+      "sha256": "9b069382b82e984ae6526e9ef59db6a652c3e292bfdc364bbf9a33ac9cbaf82b"
+    },
+    "ort_fp32": {
+      "file": "model.onnx",
+      "bytes": 325532232,
+      "sha256": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb"
+    },
+    "ort_public_uint8": {
+      "file": "model_uint8.onnx",
+      "bytes": 177464632,
+      "sha256": "6607a397d77b8514065420b7c1e7320117f7aabfdb45ce15f0050c5b0fe75aea"
+    },
+    "ort_public_quantized": {
+      "file": "model_quantized.onnx",
+      "bytes": 92361116,
+      "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478"
+    },
+    "audiocpp_q8_0": {
+      "file": "kokoro-82m-q8_0.gguf",
+      "bytes": 189550976,
+      "sha256": "9a4ca6176460cdc8c7845b804c0bbe85a4791ee3ffff568a3fdadbb708c63f47"
+    }
+  },
+  "summary": {
+    "1t": {
+      "kenosis_runtime": {
+        "label": "Kenosis Runtime + Kenosis .onnx",
+        "median_ms": 6056.41,
+        "round_medians_ms": [
+          6061.71,
+          6051.99,
+          6056.41
+        ],
+        "last_round_runs_ms": [
+          6056.41,
+          6055.22,
+          6066.32
+        ],
+        "audio_s": 9.4,
+        "x_real_time": 1.55,
+        "ratio_vs_kenosis": 1.0,
+        "load_ms": 439.9,
+        "peak_rss_mb": 323.4,
+        "size_bytes": 82750735,
+        "size_mb": 82.75
+      },
+      "ort_kenosis": {
+        "label": "ONNX Runtime + Kenosis .onnx (same)",
+        "median_ms": 4457.97,
+        "round_medians_ms": [
+          4451.12,
+          4457.97,
+          4463.28
+        ],
+        "last_round_runs_ms": [
+          4531.71,
+          4450.67,
+          4463.28
+        ],
+        "audio_s": 9.475,
+        "x_real_time": 2.13,
+        "ratio_vs_kenosis": 0.74,
+        "load_ms": 821.4,
+        "peak_rss_mb": 816.3,
+        "size_bytes": 82750735,
+        "size_mb": 82.75
+      },
+      "ort_public_uint8": {
+        "label": "ONNX Runtime + public uint8",
+        "median_ms": 6393.78,
+        "round_medians_ms": [
+          6417.15,
+          6393.78,
+          6385.54
+        ],
+        "last_round_runs_ms": [
+          6449.5,
+          6382.61,
+          6385.54
+        ],
+        "audio_s": 9.625,
+        "x_real_time": 1.51,
+        "ratio_vs_kenosis": 1.06,
+        "load_ms": 774.3,
+        "peak_rss_mb": 692.1,
+        "size_bytes": 177464632,
+        "size_mb": 177.46
+      },
+      "ort_public_quantized": {
+        "label": "ONNX Runtime + public quantized",
+        "median_ms": 5733.1,
+        "round_medians_ms": [
+          5643.19,
+          5733.1,
+          5737.86
+        ],
+        "last_round_runs_ms": [
+          5813.65,
+          5737.86,
+          5733.99
+        ],
+        "audio_s": 9.425,
+        "x_real_time": 1.64,
+        "ratio_vs_kenosis": 0.95,
+        "load_ms": 461.8,
+        "peak_rss_mb": 589.1,
+        "size_bytes": 92361116,
+        "size_mb": 92.36
+      },
+      "ort_fp32": {
+        "label": "ONNX Runtime + Original (FP32)",
+        "median_ms": 7255.17,
+        "round_medians_ms": [
+          7179.75,
+          7255.17,
+          7255.67
+        ],
+        "last_round_runs_ms": [
+          7322.59,
+          7247.77,
+          7255.67
+        ],
+        "audio_s": 9.4,
+        "x_real_time": 1.3,
+        "ratio_vs_kenosis": 1.2,
+        "load_ms": 824.5,
+        "peak_rss_mb": 820.9,
+        "size_bytes": 325532232,
+        "size_mb": 325.53
+      },
+      "audiocpp_q8_0": {
+        "label": "audio.cpp (Q8_0 GGUF)",
+        "median_ms": 15599.41,
+        "round_medians_ms": [
+          15557.76,
+          15599.41,
+          15684.25
+        ],
+        "last_round_runs_ms": [
+          15684.25,
+          15689.83,
+          15629.27
+        ],
+        "audio_s": 9.45,
+        "x_real_time": 0.61,
+        "ratio_vs_kenosis": 2.58,
+        "load_ms": 694.6,
+        "peak_rss_mb": 1266.7,
+        "size_bytes": 189550976,
+        "size_mb": 189.55
+      }
+    },
+    "4t": {
+      "kenosis_runtime": {
+        "label": "Kenosis Runtime + Kenosis .onnx",
+        "median_ms": 3046.05,
+        "round_medians_ms": [
+          3046.05,
+          3045.04,
+          3046.25
+        ],
+        "last_round_runs_ms": [
+          3046.25,
+          3040.1,
+          3064.97
+        ],
+        "audio_s": 9.4,
+        "x_real_time": 3.09,
+        "ratio_vs_kenosis": 1.0,
+        "load_ms": 437.1,
+        "peak_rss_mb": 323.5,
+        "size_bytes": 82750735,
+        "size_mb": 82.75
+      },
+      "ort_kenosis": {
+        "label": "ONNX Runtime + Kenosis .onnx (same)",
+        "median_ms": 2920.24,
+        "round_medians_ms": [
+          2920.24,
+          2920.68,
+          2918.42
+        ],
+        "last_round_runs_ms": [
+          2979.78,
+          2918.42,
+          2905.82
+        ],
+        "audio_s": 9.475,
+        "x_real_time": 3.24,
+        "ratio_vs_kenosis": 0.96,
+        "load_ms": 830.0,
+        "peak_rss_mb": 806.8,
+        "size_bytes": 82750735,
+        "size_mb": 82.75
+      },
+      "ort_public_uint8": {
+        "label": "ONNX Runtime + public uint8",
+        "median_ms": 3701.01,
+        "round_medians_ms": [
+          3701.01,
+          3684.67,
+          3720.78
+        ],
+        "last_round_runs_ms": [
+          3764.9,
+          3720.78,
+          3672.54
+        ],
+        "audio_s": 9.625,
+        "x_real_time": 2.6,
+        "ratio_vs_kenosis": 1.22,
+        "load_ms": 797.4,
+        "peak_rss_mb": 689.5,
+        "size_bytes": 177464632,
+        "size_mb": 177.46
+      },
+      "ort_public_quantized": {
+        "label": "ONNX Runtime + public quantized",
+        "median_ms": 3564.85,
+        "round_medians_ms": [
+          3526.5,
+          3564.85,
+          3566.09
+        ],
+        "last_round_runs_ms": [
+          3592.96,
+          3566.09,
+          3545.69
+        ],
+        "audio_s": 9.425,
+        "x_real_time": 2.64,
+        "ratio_vs_kenosis": 1.17,
+        "load_ms": 477.7,
+        "peak_rss_mb": 589.7,
+        "size_bytes": 92361116,
+        "size_mb": 92.36
+      },
+      "ort_fp32": {
+        "label": "ONNX Runtime + Original (FP32)",
+        "median_ms": 4101.12,
+        "round_medians_ms": [
+          4035.31,
+          4103.06,
+          4101.12
+        ],
+        "last_round_runs_ms": [
+          4101.12,
+          4089.29,
+          4102.33
+        ],
+        "audio_s": 9.4,
+        "x_real_time": 2.29,
+        "ratio_vs_kenosis": 1.35,
+        "load_ms": 850.7,
+        "peak_rss_mb": 820.8,
+        "size_bytes": 325532232,
+        "size_mb": 325.53
+      },
+      "audiocpp_q8_0": {
+        "label": "audio.cpp (Q8_0 GGUF)",
+        "median_ms": 7536.6,
+        "round_medians_ms": [
+          7566.82,
+          7536.6,
+          7497.62
+        ],
+        "last_round_runs_ms": [
+          7539.98,
+          7497.62,
+          7496.55
+        ],
+        "audio_s": 9.45,
+        "x_real_time": 1.25,
+        "ratio_vs_kenosis": 2.47,
+        "load_ms": 707.2,
+        "peak_rss_mb": 1266.7,
+        "size_bytes": 189550976,
+        "size_mb": 189.55
+      }
+    }
+  },
+  "thread_bit_identity": true,
+  "accuracy_wer": {
+    "kenosis_runtime": {
+      "n_clips": 25,
+      "wer_pct": 2.42,
+      "word_errors": "17/703",
+      "errors": 17,
+      "ref_words": 703,
+      "sub": 13,
+      "del": 3,
+      "ins": 1,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 3.27,
+      "simple_norm_errors": "23/703",
+      "total_audio_s": 264.62
+    },
+    "ort_kenosis": {
+      "n_clips": 25,
+      "wer_pct": 2.84,
+      "word_errors": "20/703",
+      "errors": 20,
+      "ref_words": 703,
+      "sub": 16,
+      "del": 3,
+      "ins": 1,
+      "exact_clips": "13/25",
+      "simple_norm_wer_pct": 3.56,
+      "simple_norm_errors": "25/703",
+      "total_audio_s": 263.9
+    },
+    "ort_public_uint8": {
+      "n_clips": 25,
+      "wer_pct": 3.13,
+      "word_errors": "22/703",
+      "errors": 22,
+      "ref_words": 703,
+      "sub": 15,
+      "del": 4,
+      "ins": 3,
+      "exact_clips": "14/25",
+      "simple_norm_wer_pct": 3.98,
+      "simple_norm_errors": "28/703",
+      "total_audio_s": 270.28
+    },
+    "ort_public_quantized": {
+      "n_clips": 25,
+      "wer_pct": 2.56,
+      "word_errors": "18/703",
+      "errors": 18,
+      "ref_words": 703,
+      "sub": 13,
+      "del": 4,
+      "ins": 1,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 3.27,
+      "simple_norm_errors": "23/703",
+      "total_audio_s": 264.4
+    },
+    "ort_fp32": {
+      "n_clips": 25,
+      "wer_pct": 3.13,
+      "word_errors": "22/703",
+      "errors": 22,
+      "ref_words": 703,
+      "sub": 15,
+      "del": 4,
+      "ins": 3,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 3.84,
+      "simple_norm_errors": "27/703",
+      "total_audio_s": 264.33
+    },
+    "audiocpp_q8_0": {
+      "n_clips": 25,
+      "wer_pct": 2.56,
+      "word_errors": "18/703",
+      "errors": 18,
+      "ref_words": 703,
+      "sub": 14,
+      "del": 3,
+      "ins": 1,
+      "exact_clips": "15/25",
+      "simple_norm_wer_pct": 3.41,
+      "simple_norm_errors": "24/703",
+      "total_audio_s": 264.58
+    }
+  }
+}

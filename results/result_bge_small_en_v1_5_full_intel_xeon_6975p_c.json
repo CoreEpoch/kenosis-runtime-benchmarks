@@ -5,30 +5,37 @@
   "upstream_repo": "BAAI/bge-small-en-v1.5",
   "upstream_license": "MIT",
   "scope": "full",
-  "date_utc": "2026-12-06T15:33:34Z",
+  "date_utc": "2026-12-12T23:06:25Z",
   "github": {
     "repository": "CoreEpoch/kenosis-runtime-benchmarks",
-    "run_id": "47667051532",
+    "run_id": "49037856577",
     "run_attempt": "1",
-    "sha": "480787dafb0660fd49d0d34f3b5fd0ec7faf7f87"
+    "sha": "92d1d3ceaf54aa0534153ad53b6bf77c6e342f3e"
   },
   "machine": {
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
     "machine": "x86_64",
     "libc": [
       "glibc",
       "2.39"
     ],
     "python": "3.12.16",
-    "logical_cpus": 2,
-    "processor": "AMD EPYC 7763 64-Core Processor",
-    "vendor": "AuthenticAMD",
+    "logical_cpus": 4,
+    "processor": "Intel(R) Xeon(R) 6975P-C",
+    "vendor": "GenuineIntel",
     "isa_flags_present": [
       "sse4_2",
       "avx",
       "avx2",
       "fma",
-      "f16c"
+      "f16c",
+      "avx_vnni",
+      "avx512f",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vnni",
+      "avx512_bf16",
+      "amx_int8"
     ],
     "isa_flags_checked": [
       "sse4_2",
@@ -45,16 +52,16 @@
       "amx_int8"
     ],
     "isa_flags_source": "/proc/cpuinfo",
-    "has_vnni": false,
-    "affinity_cpus": 2,
-    "mem_total_mb": 7933,
+    "has_vnni": true,
+    "affinity_cpus": 4,
+    "mem_total_mb": 15702,
     "loadavg_start": [
-      1.806,
-      1.201,
-      0.555
+      2.825,
+      1.188,
+      0.474
     ]
   },
-  "parent_rss_before_race_mb": 88.1,
+  "parent_rss_before_race_mb": 88.4,
   "protocol": {
     "fresh_process": true,
     "warmup": 1,
@@ -63,7 +70,7 @@
     "alternating_order": true,
     "threads": [
       1,
-      2
+      4
     ],
     "batches": [
       1,
@@ -77,7 +84,7 @@
   },
   "runtimes": {
     "onnxruntime": "1.32.0",
-    "openvino": "2026.5.0"
+    "openvino": "2026.5.1"
   },
   "files": {
     "kenosis_onnx": {
@@ -116,307 +123,307 @@
       "1t": {
         "kenosis_runtime": {
           "label": "Kenosis Runtime + Kenosis .onnx",
-          "median_ms": 72.043,
+          "median_ms": 19.034,
           "round_medians_ms": [
-            72.043,
-            72.055,
-            71.979
+            19.266,
+            18.969,
+            19.034
           ],
           "last_round_runs_ms": [
-            71.916,
-            72.155,
-            71.979
+            19.034,
+            18.873,
+            19.044
           ],
-          "load_ms": 121.1,
-          "peak_rss_mb": 82.98,
+          "load_ms": 89.8,
+          "peak_rss_mb": 83.05,
           "ratio_vs_kenosis": 1.0,
           "size_bytes": 34002033,
           "size_mb": 34.0
         },
         "ort_kenosis": {
           "label": "ONNX Runtime + Kenosis .onnx (34.4 MB)",
-          "median_ms": 43.422,
+          "median_ms": 21.241,
           "round_medians_ms": [
-            43.422,
-            43.273,
-            43.913
+            21.219,
+            21.37,
+            21.241
           ],
           "last_round_runs_ms": [
-            44.461,
-            43.913,
-            43.349
+            21.864,
+            21.241,
+            21.128
           ],
-          "load_ms": 152.2,
-          "peak_rss_mb": 131.4,
-          "ratio_vs_kenosis": 0.6,
+          "load_ms": 114.6,
+          "peak_rss_mb": 133.3,
+          "ratio_vs_kenosis": 1.12,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_xenova_int8": {
           "label": "ONNX Runtime + public INT8 (Xenova)",
-          "median_ms": 47.619,
+          "median_ms": 24.892,
           "round_medians_ms": [
-            48.319,
-            47.589,
-            47.619
+            25.159,
+            24.892,
+            24.841
           ],
           "last_round_runs_ms": [
-            50.5,
-            47.619,
-            47.617
+            26.448,
+            24.841,
+            24.825
           ],
-          "load_ms": 118.3,
-          "peak_rss_mb": 133.3,
-          "ratio_vs_kenosis": 0.66,
+          "load_ms": 86.7,
+          "peak_rss_mb": 137.4,
+          "ratio_vs_kenosis": 1.31,
           "size_bytes": 33760831,
           "size_mb": 33.76
         },
         "ort_xenova_q8": {
           "label": "ONNX Runtime + Xenova quantized",
-          "median_ms": 42.379,
+          "median_ms": 19.978,
           "round_medians_ms": [
-            41.641,
-            42.379,
-            42.761
+            20.079,
+            19.978,
+            19.932
           ],
           "last_round_runs_ms": [
-            43.188,
-            42.761,
-            41.732
+            20.897,
+            19.932,
+            19.907
           ],
-          "load_ms": 120.0,
-          "peak_rss_mb": 131.2,
-          "ratio_vs_kenosis": 0.59,
+          "load_ms": 89.2,
+          "peak_rss_mb": 132.4,
+          "ratio_vs_kenosis": 1.05,
           "size_bytes": 34014426,
           "size_mb": 34.01
         },
         "ort_qdrant_opt": {
           "label": "ONNX Runtime + Qdrant optimized",
-          "median_ms": 77.135,
+          "median_ms": 50.94,
           "round_medians_ms": [
-            78.772,
-            77.134,
-            77.135
+            51.113,
+            50.925,
+            50.94
           ],
           "last_round_runs_ms": [
-            77.135,
-            77.368,
-            76.931
+            51.322,
+            50.818,
+            50.94
           ],
-          "load_ms": 204.9,
-          "peak_rss_mb": 239.6,
-          "ratio_vs_kenosis": 1.07,
+          "load_ms": 155.9,
+          "peak_rss_mb": 241.0,
+          "ratio_vs_kenosis": 2.68,
           "size_bytes": 66465124,
           "size_mb": 66.47
         },
         "ov_kenosis": {
           "label": "OpenVINO + Kenosis .onnx (34.4 MB)",
-          "median_ms": 81.361,
+          "median_ms": 8.459,
           "round_medians_ms": [
-            82.577,
-            81.171,
-            81.361
+            8.381,
+            8.591,
+            8.459
           ],
           "last_round_runs_ms": [
-            81.011,
-            81.44,
-            81.361
+            9.474,
+            8.459,
+            8.035
           ],
-          "load_ms": 957.9,
-          "peak_rss_mb": 251.7,
-          "ratio_vs_kenosis": 1.13,
+          "load_ms": 758.7,
+          "peak_rss_mb": 256.9,
+          "ratio_vs_kenosis": 0.44,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_fp32": {
           "label": "ONNX Runtime + Original (FP32)",
-          "median_ms": 70.45,
+          "median_ms": 45.478,
           "round_medians_ms": [
-            70.45,
-            71.058,
-            70.284
+            45.151,
+            45.524,
+            45.478
           ],
           "last_round_runs_ms": [
-            71.001,
-            70.176,
-            70.284
+            45.787,
+            45.123,
+            45.478
           ],
-          "load_ms": 302.6,
-          "peak_rss_mb": 253.5,
-          "ratio_vs_kenosis": 0.98,
+          "load_ms": 200.1,
+          "peak_rss_mb": 252.5,
+          "ratio_vs_kenosis": 2.39,
           "size_bytes": 133093490,
           "size_mb": 133.09
         },
         "ov_fp32": {
           "label": "OpenVINO + Original (FP32)",
-          "median_ms": 69.8,
+          "median_ms": 9.023,
           "round_medians_ms": [
-            69.728,
-            69.874,
-            69.8
+            9.023,
+            9.012,
+            9.026
           ],
           "last_round_runs_ms": [
-            69.692,
-            69.8,
-            70.213
+            10.116,
+            9.026,
+            8.35
           ],
-          "load_ms": 593.0,
-          "peak_rss_mb": 371.1,
-          "ratio_vs_kenosis": 0.97,
+          "load_ms": 436.4,
+          "peak_rss_mb": 375.2,
+          "ratio_vs_kenosis": 0.47,
           "size_bytes": 133093490,
           "size_mb": 133.09
         }
       },
-      "2t": {
+      "4t": {
         "kenosis_runtime": {
           "label": "Kenosis Runtime + Kenosis .onnx",
-          "median_ms": 71.896,
+          "median_ms": 10.209,
           "round_medians_ms": [
-            71.975,
-            71.563,
-            71.896
+            10.22,
+            10.082,
+            10.209
           ],
           "last_round_runs_ms": [
-            71.853,
-            72.055,
-            71.896
+            10.574,
+            10.13,
+            10.209
           ],
-          "load_ms": 121.9,
-          "peak_rss_mb": 82.9,
+          "load_ms": 93.3,
+          "peak_rss_mb": 83.05,
           "ratio_vs_kenosis": 1.0,
           "size_bytes": 34002033,
           "size_mb": 34.0
         },
         "ort_kenosis": {
           "label": "ONNX Runtime + Kenosis .onnx (34.4 MB)",
-          "median_ms": 45.97,
+          "median_ms": 13.694,
           "round_medians_ms": [
-            45.934,
-            46.312,
-            45.97
+            13.835,
+            13.694,
+            13.676
           ],
           "last_round_runs_ms": [
-            46.243,
-            45.648,
-            45.97
+            14.204,
+            13.676,
+            13.59
           ],
-          "load_ms": 168.9,
-          "peak_rss_mb": 132.3,
-          "ratio_vs_kenosis": 0.64,
+          "load_ms": 149.3,
+          "peak_rss_mb": 133.9,
+          "ratio_vs_kenosis": 1.34,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_xenova_int8": {
           "label": "ONNX Runtime + public INT8 (Xenova)",
-          "median_ms": 46.357,
+          "median_ms": 12.431,
           "round_medians_ms": [
-            45.9,
-            46.357,
-            46.932
+            12.824,
+            12.34,
+            12.431
           ],
           "last_round_runs_ms": [
-            46.932,
-            45.561,
-            48.889
+            13.488,
+            12.431,
+            12.373
           ],
-          "load_ms": 135.3,
-          "peak_rss_mb": 134.0,
-          "ratio_vs_kenosis": 0.64,
+          "load_ms": 113.2,
+          "peak_rss_mb": 136.9,
+          "ratio_vs_kenosis": 1.22,
           "size_bytes": 33760831,
           "size_mb": 33.76
         },
         "ort_xenova_q8": {
           "label": "ONNX Runtime + Xenova quantized",
-          "median_ms": 43.716,
+          "median_ms": 12.09,
           "round_medians_ms": [
-            42.992,
-            43.716,
-            44.79
+            12.09,
+            12.138,
+            11.944
           ],
           "last_round_runs_ms": [
-            44.79,
-            44.857,
-            42.913
+            12.39,
+            11.782,
+            11.944
           ],
-          "load_ms": 139.3,
-          "peak_rss_mb": 131.3,
-          "ratio_vs_kenosis": 0.61,
+          "load_ms": 118.8,
+          "peak_rss_mb": 132.8,
+          "ratio_vs_kenosis": 1.18,
           "size_bytes": 34014426,
           "size_mb": 34.01
         },
         "ort_qdrant_opt": {
           "label": "ONNX Runtime + Qdrant optimized",
-          "median_ms": 71.778,
+          "median_ms": 23.745,
           "round_medians_ms": [
-            71.529,
-            71.778,
-            75.965
+            24.731,
+            23.745,
+            23.738
           ],
           "last_round_runs_ms": [
-            71.626,
-            76.363,
-            75.965
+            23.948,
+            23.687,
+            23.738
           ],
-          "load_ms": 228.3,
-          "peak_rss_mb": 239.7,
-          "ratio_vs_kenosis": 1.0,
+          "load_ms": 171.7,
+          "peak_rss_mb": 241.4,
+          "ratio_vs_kenosis": 2.33,
           "size_bytes": 66465124,
           "size_mb": 66.47
         },
         "ov_kenosis": {
           "label": "OpenVINO + Kenosis .onnx (34.4 MB)",
-          "median_ms": 81.394,
+          "median_ms": 5.473,
           "round_medians_ms": [
-            81.394,
-            81.269,
-            81.87
+            5.823,
+            5.37,
+            5.473
           ],
           "last_round_runs_ms": [
-            82.396,
-            81.87,
-            81.171
+            6.081,
+            5.473,
+            5.314
           ],
-          "load_ms": 967.6,
-          "peak_rss_mb": 251.5,
-          "ratio_vs_kenosis": 1.13,
+          "load_ms": 741.9,
+          "peak_rss_mb": 255.5,
+          "ratio_vs_kenosis": 0.54,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_fp32": {
           "label": "ONNX Runtime + Original (FP32)",
-          "median_ms": 69.006,
+          "median_ms": 22.95,
           "round_medians_ms": [
-            69.46,
-            68.652,
-            69.006
+            22.902,
+            23.237,
+            22.95
           ],
           "last_round_runs_ms": [
-            69.513,
-            69.006,
-            68.705
+            23.625,
+            22.95,
+            22.942
           ],
-          "load_ms": 322.7,
-          "peak_rss_mb": 251.3,
-          "ratio_vs_kenosis": 0.96,
+          "load_ms": 236.5,
+          "peak_rss_mb": 253.0,
+          "ratio_vs_kenosis": 2.25,
           "size_bytes": 133093490,
           "size_mb": 133.09
         },
         "ov_fp32": {
           "label": "OpenVINO + Original (FP32)",
-          "median_ms": 69.573,
+          "median_ms": 6.07,
           "round_medians_ms": [
-            69.37,
-            69.573,
-            69.94
+            6.07,
+            6.063,
+            6.165
           ],
           "last_round_runs_ms": [
-            69.673,
-            69.94,
-            69.954
+            6.911,
+            6.08,
+            6.165
           ],
-          "load_ms": 593.1,
-          "peak_rss_mb": 371.1,
-          "ratio_vs_kenosis": 0.97,
+          "load_ms": 419.3,
+          "peak_rss_mb": 374.4,
+          "ratio_vs_kenosis": 0.59,
           "size_bytes": 133093490,
           "size_mb": 133.09
         }
@@ -426,307 +433,307 @@
       "1t": {
         "kenosis_runtime": {
           "label": "Kenosis Runtime + Kenosis .onnx",
-          "median_ms": 1156.264,
+          "median_ms": 303.106,
           "round_medians_ms": [
-            1166.521,
-            1156.135,
-            1156.264
+            293.076,
+            303.106,
+            304.373
           ],
           "last_round_runs_ms": [
-            1155.763,
-            1164.728,
-            1156.264
+            306.09,
+            301.98,
+            304.373
           ],
-          "load_ms": 134.3,
-          "peak_rss_mb": 89.46,
+          "load_ms": 103.2,
+          "peak_rss_mb": 89.66,
           "ratio_vs_kenosis": 1.0,
           "size_bytes": 34002033,
           "size_mb": 34.0
         },
         "ort_kenosis": {
           "label": "ONNX Runtime + Kenosis .onnx (34.4 MB)",
-          "median_ms": 702.934,
+          "median_ms": 349.571,
           "round_medians_ms": [
-            702.934,
-            690.458,
-            703.162
+            349.225,
+            354.5,
+            349.571
           ],
           "last_round_runs_ms": [
-            716.385,
-            703.162,
-            700.01
+            361.492,
+            349.571,
+            348.641
           ],
-          "load_ms": 149.8,
-          "peak_rss_mb": 213.8,
-          "ratio_vs_kenosis": 0.61,
+          "load_ms": 115.2,
+          "peak_rss_mb": 215.1,
+          "ratio_vs_kenosis": 1.15,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_xenova_int8": {
           "label": "ONNX Runtime + public INT8 (Xenova)",
-          "median_ms": 782.489,
+          "median_ms": 410.407,
           "round_medians_ms": [
-            782.489,
-            770.672,
-            790.198
+            399.403,
+            410.954,
+            410.407
           ],
           "last_round_runs_ms": [
-            815.873,
-            790.198,
-            786.235
+            433.243,
+            410.407,
+            404.791
           ],
-          "load_ms": 116.9,
-          "peak_rss_mb": 273.7,
-          "ratio_vs_kenosis": 0.68,
+          "load_ms": 86.5,
+          "peak_rss_mb": 278.6,
+          "ratio_vs_kenosis": 1.35,
           "size_bytes": 33760831,
           "size_mb": 33.76
         },
         "ort_xenova_q8": {
           "label": "ONNX Runtime + Xenova quantized",
-          "median_ms": 679.995,
+          "median_ms": 324.572,
           "round_medians_ms": [
-            694.086,
-            679.995,
-            676.223
+            323.712,
+            324.823,
+            324.572
           ],
           "last_round_runs_ms": [
-            692.021,
-            672.813,
-            676.223
+            335.917,
+            324.572,
+            323.723
           ],
-          "load_ms": 120.2,
-          "peak_rss_mb": 204.7,
-          "ratio_vs_kenosis": 0.59,
+          "load_ms": 89.5,
+          "peak_rss_mb": 207.3,
+          "ratio_vs_kenosis": 1.07,
           "size_bytes": 34014426,
           "size_mb": 34.01
         },
         "ort_qdrant_opt": {
           "label": "ONNX Runtime + Qdrant optimized",
-          "median_ms": 1228.056,
+          "median_ms": 846.551,
           "round_medians_ms": [
-            1241.556,
-            1228.056,
-            1222.998
+            818.696,
+            849.613,
+            846.551
           ],
           "last_round_runs_ms": [
-            1242.024,
-            1222.998,
-            1222.397
+            858.447,
+            846.551,
+            846.388
           ],
-          "load_ms": 202.0,
-          "peak_rss_mb": 316.6,
-          "ratio_vs_kenosis": 1.06,
+          "load_ms": 158.1,
+          "peak_rss_mb": 317.9,
+          "ratio_vs_kenosis": 2.79,
           "size_bytes": 66465124,
           "size_mb": 66.47
         },
         "ov_kenosis": {
           "label": "OpenVINO + Kenosis .onnx (34.4 MB)",
-          "median_ms": 1257.087,
+          "median_ms": 116.712,
           "round_medians_ms": [
-            1267.328,
-            1257.087,
-            1252.315
+            116.261,
+            116.712,
+            118.361
           ],
           "last_round_runs_ms": [
-            1252.315,
-            1251.351,
-            1255.696
+            120.143,
+            118.361,
+            118.154
           ],
-          "load_ms": 958.8,
-          "peak_rss_mb": 281.5,
-          "ratio_vs_kenosis": 1.09,
+          "load_ms": 750.7,
+          "peak_rss_mb": 271.8,
+          "ratio_vs_kenosis": 0.39,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_fp32": {
           "label": "ONNX Runtime + Original (FP32)",
-          "median_ms": 1126.487,
+          "median_ms": 691.969,
           "round_medians_ms": [
-            1129.366,
-            1126.487,
-            1119.054
+            691.969,
+            690.615,
+            700.127
           ],
           "last_round_runs_ms": [
-            1141.627,
-            1119.054,
-            1117.275
+            712.824,
+            700.127,
+            698.204
           ],
-          "load_ms": 304.1,
-          "peak_rss_mb": 330.4,
-          "ratio_vs_kenosis": 0.97,
+          "load_ms": 198.2,
+          "peak_rss_mb": 331.8,
+          "ratio_vs_kenosis": 2.28,
           "size_bytes": 133093490,
           "size_mb": 133.09
         },
         "ov_fp32": {
           "label": "OpenVINO + Original (FP32)",
-          "median_ms": 1093.906,
+          "median_ms": 127.278,
           "round_medians_ms": [
-            1096.59,
-            1093.906,
-            1080.0
+            127.048,
+            127.278,
+            128.793
           ],
           "last_round_runs_ms": [
-            1083.583,
-            1080.0,
-            1065.203
+            128.813,
+            128.793,
+            128.416
           ],
-          "load_ms": 588.5,
-          "peak_rss_mb": 393.5,
-          "ratio_vs_kenosis": 0.95,
+          "load_ms": 438.8,
+          "peak_rss_mb": 392.4,
+          "ratio_vs_kenosis": 0.42,
           "size_bytes": 133093490,
           "size_mb": 133.09
         }
       },
-      "2t": {
+      "4t": {
         "kenosis_runtime": {
           "label": "Kenosis Runtime + Kenosis .onnx",
-          "median_ms": 1160.142,
+          "median_ms": 153.356,
           "round_medians_ms": [
-            1154.479,
-            1162.386,
-            1160.142
+            152.016,
+            153.366,
+            153.356
           ],
           "last_round_runs_ms": [
-            1158.207,
-            1163.607,
-            1160.142
+            152.544,
+            153.356,
+            153.887
           ],
-          "load_ms": 132.2,
-          "peak_rss_mb": 89.64,
+          "load_ms": 104.1,
+          "peak_rss_mb": 89.79,
           "ratio_vs_kenosis": 1.0,
           "size_bytes": 34002033,
           "size_mb": 34.0
         },
         "ort_kenosis": {
           "label": "ONNX Runtime + Kenosis .onnx (34.4 MB)",
-          "median_ms": 684.956,
+          "median_ms": 161.141,
           "round_medians_ms": [
-            684.956,
-            685.456,
-            680.601
+            159.631,
+            161.141,
+            162.688
           ],
           "last_round_runs_ms": [
-            691.685,
-            678.28,
-            680.601
+            167.655,
+            162.688,
+            161.29
           ],
-          "load_ms": 167.9,
-          "peak_rss_mb": 212.9,
-          "ratio_vs_kenosis": 0.59,
+          "load_ms": 153.1,
+          "peak_rss_mb": 214.3,
+          "ratio_vs_kenosis": 1.05,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_xenova_int8": {
           "label": "ONNX Runtime + public INT8 (Xenova)",
-          "median_ms": 712.715,
+          "median_ms": 162.581,
           "round_medians_ms": [
-            712.715,
-            710.704,
-            713.675
+            163.595,
+            159.928,
+            162.581
           ],
           "last_round_runs_ms": [
-            743.45,
-            713.675,
-            710.214
+            174.921,
+            160.952,
+            162.581
           ],
-          "load_ms": 133.8,
-          "peak_rss_mb": 276.1,
-          "ratio_vs_kenosis": 0.61,
+          "load_ms": 122.1,
+          "peak_rss_mb": 277.8,
+          "ratio_vs_kenosis": 1.06,
           "size_bytes": 33760831,
           "size_mb": 33.76
         },
         "ort_xenova_q8": {
           "label": "ONNX Runtime + Xenova quantized",
-          "median_ms": 677.799,
+          "median_ms": 139.431,
           "round_medians_ms": [
-            677.799,
-            669.274,
-            679.898
+            139.431,
+            138.78,
+            141.529
           ],
           "last_round_runs_ms": [
-            690.443,
-            679.898,
-            670.896
+            148.477,
+            141.156,
+            141.529
           ],
-          "load_ms": 137.7,
-          "peak_rss_mb": 204.9,
-          "ratio_vs_kenosis": 0.58,
+          "load_ms": 121.8,
+          "peak_rss_mb": 207.7,
+          "ratio_vs_kenosis": 0.91,
           "size_bytes": 34014426,
           "size_mb": 34.01
         },
         "ort_qdrant_opt": {
           "label": "ONNX Runtime + Qdrant optimized",
-          "median_ms": 1138.987,
+          "median_ms": 382.986,
           "round_medians_ms": [
-            1138.987,
-            1127.557,
-            1139.583
+            382.986,
+            382.082,
+            390.25
           ],
           "last_round_runs_ms": [
-            1148.836,
-            1136.812,
-            1139.583
+            393.227,
+            390.25,
+            388.501
           ],
-          "load_ms": 225.1,
-          "peak_rss_mb": 316.7,
-          "ratio_vs_kenosis": 0.98,
+          "load_ms": 174.0,
+          "peak_rss_mb": 318.3,
+          "ratio_vs_kenosis": 2.5,
           "size_bytes": 66465124,
           "size_mb": 66.47
         },
         "ov_kenosis": {
           "label": "OpenVINO + Kenosis .onnx (34.4 MB)",
-          "median_ms": 1250.186,
+          "median_ms": 65.501,
           "round_medians_ms": [
-            1249.252,
-            1250.186,
-            1289.193
+            63.624,
+            65.501,
+            66.679
           ],
           "last_round_runs_ms": [
-            1285.921,
-            1302.255,
-            1289.193
+            67.516,
+            66.109,
+            66.679
           ],
-          "load_ms": 956.0,
-          "peak_rss_mb": 281.5,
-          "ratio_vs_kenosis": 1.08,
+          "load_ms": 757.2,
+          "peak_rss_mb": 271.9,
+          "ratio_vs_kenosis": 0.43,
           "size_bytes": 34446909,
           "size_mb": 34.45
         },
         "ort_fp32": {
           "label": "ONNX Runtime + Original (FP32)",
-          "median_ms": 1071.782,
+          "median_ms": 322.68,
           "round_medians_ms": [
-            1063.137,
-            1071.782,
-            1106.389
+            322.68,
+            322.338,
+            325.596
           ],
           "last_round_runs_ms": [
-            1116.698,
-            1104.601,
-            1106.389
+            332.253,
+            325.596,
+            324.633
           ],
-          "load_ms": 322.6,
-          "peak_rss_mb": 332.7,
-          "ratio_vs_kenosis": 0.92,
+          "load_ms": 239.9,
+          "peak_rss_mb": 334.4,
+          "ratio_vs_kenosis": 2.1,
           "size_bytes": 133093490,
           "size_mb": 133.09
         },
         "ov_fp32": {
           "label": "OpenVINO + Original (FP32)",
-          "median_ms": 1066.487,
+          "median_ms": 69.456,
           "round_medians_ms": [
-            1063.077,
-            1066.487,
-            1098.617
+            69.456,
+            68.954,
+            69.576
           ],
           "last_round_runs_ms": [
-            1098.617,
-            1103.557,
-            1095.756
+            69.455,
+            70.397,
+            69.576
           ],
-          "load_ms": 578.5,
-          "peak_rss_mb": 393.4,
-          "ratio_vs_kenosis": 0.92,
+          "load_ms": 425.2,
+          "peak_rss_mb": 392.4,
+          "ratio_vs_kenosis": 0.45,
           "size_bytes": 133093490,
           "size_mb": 133.09
         }
@@ -743,8 +750,8 @@
       "sentences": 64,
       "mean_cos_vs_fp32": 0.999489,
       "min_cos_vs_fp32": 0.999125,
-      "pairwise_pearson": 0.999369,
-      "pairwise_spearman": 0.999121
+      "pairwise_pearson": 0.999367,
+      "pairwise_spearman": 0.999091
     },
     "ort_kenosis": {
       "sentences": 64,
@@ -755,17 +762,17 @@
     },
     "ort_xenova_int8": {
       "sentences": 64,
-      "mean_cos_vs_fp32": 0.979117,
-      "min_cos_vs_fp32": 0.961643,
-      "pairwise_pearson": 0.976357,
-      "pairwise_spearman": 0.968075
+      "mean_cos_vs_fp32": 0.979044,
+      "min_cos_vs_fp32": 0.959119,
+      "pairwise_pearson": 0.976308,
+      "pairwise_spearman": 0.967691
     },
     "ort_xenova_q8": {
       "sentences": 64,
-      "mean_cos_vs_fp32": 0.995959,
-      "min_cos_vs_fp32": 0.989186,
-      "pairwise_pearson": 0.994666,
-      "pairwise_spearman": 0.992535
+      "mean_cos_vs_fp32": 0.995935,
+      "min_cos_vs_fp32": 0.989055,
+      "pairwise_pearson": 0.994679,
+      "pairwise_spearman": 0.992536
     },
     "ort_qdrant_opt": {
       "sentences": 64,
@@ -776,17 +783,17 @@
     },
     "ov_kenosis": {
       "sentences": 64,
-      "mean_cos_vs_fp32": 0.99151,
-      "min_cos_vs_fp32": 0.986251,
-      "pairwise_pearson": 0.989774,
-      "pairwise_spearman": 0.985536
+      "mean_cos_vs_fp32": 0.991516,
+      "min_cos_vs_fp32": 0.983834,
+      "pairwise_pearson": 0.9902,
+      "pairwise_spearman": 0.986615
     },
     "ov_fp32": {
       "sentences": 64,
-      "mean_cos_vs_fp32": 1.0,
-      "min_cos_vs_fp32": 1.0,
-      "pairwise_pearson": 1.0,
-      "pairwise_spearman": 1.0
+      "mean_cos_vs_fp32": 0.99999,
+      "min_cos_vs_fp32": 0.999983,
+      "pairwise_pearson": 0.999989,
+      "pairwise_spearman": 0.999981
     }
   }
 }
