@@ -2,7 +2,9 @@
 
 Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a private Rust CPU runtime. Published Kenosis models ship as standard `.onnx` files that run on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs supported Kenosis `.onnx` files directly on CPU.
 
-This repository runs head-to-head CPU benchmarks on public 4-vCPU GitHub-hosted Linux machines against ONNX Runtime, OpenVINO, faster-whisper, whisper.cpp, and audio.cpp. Full 1-thread timings, batch-16 timings, load times, and protocol notes live in [DETAILS.md](DETAILS.md). Public models live at [huggingface.co/CoreEpoch](https://huggingface.co/CoreEpoch), and benchmark questions go to `contact@coreepoch.dev` ([coreepoch.dev](https://coreepoch.dev)).
+Because Kenosis Runtime stays private, this repository runs public CPU benchmarks on GitHub's 4-vCPU Linux machines. GitHub signs each result JSON with Sigstore so anyone can verify the numbers.
+
+Every compared runtime and upstream model is pinned to a public revision, commit, or wheel SHA-256 in [models.json](models.json) and [requirements.txt](requirements.txt). Every model file's SHA-256 is logged inside the signed JSON. Full 1-thread timings, batch-16 timings, load times, and protocol notes live in [DETAILS.md](DETAILS.md). Public models live at [huggingface.co/CoreEpoch](https://huggingface.co/CoreEpoch), and benchmark questions go to `contact@coreepoch.dev` ([coreepoch.dev](https://coreepoch.dev)).
 
 ## 4-Thread Summary
 
