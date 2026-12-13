@@ -29,7 +29,7 @@ Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloa
 | ONNX Runtime + Original (FP32) | 325.5 MB | 6,017 ms | 3,480 ms (2.70x RT) | 713.5 ms | 819.8 MiB | 3.13% (22/703) |
 | audio.cpp (Q8_0 GGUF) | 189.6 MB | 13,305 ms | 6,457 ms (1.46x RT) | 601.7 ms | 1,262.9 MiB | 2.42% (17/703) |
 
-- **Machine:** `AMD EPYC 9V74 80-Core Processor` (4 vCPUs, `avx512_vnni`, `avx512_bf16`), measured 2026-12-13 UTC in run `49045338145` ([result JSON](results/result_kokoro_82m_full_amd_epyc_9v74.json)). No entries overlap across the three rounds.
+- **Machine:** `AMD EPYC 9V74 80-Core Processor` (4 vCPUs, `avx512_vnni`, `avx512_bf16`), measured 2026-12-13 UTC in run `49045338145` ([result JSON](results/result_kokoro_82m_full_amd_epyc_9v74.json)).
 
 ### AMD EPYC 7763 (no VNNI)
 
@@ -42,7 +42,7 @@ Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloa
 | ONNX Runtime + Original (FP32) | 325.5 MB | 7,255 ms | 4,101 ms (2.29x RT) | 850.7 ms | 820.8 MiB | 3.13% (22/703) |
 | audio.cpp (Q8_0 GGUF) | 189.6 MB | 15,599 ms | 7,537 ms (1.25x RT) | 707.2 ms | 1,266.7 MiB | 2.56% (18/703) |
 
-- **Machine:** `AMD EPYC 7763 64-Core Processor` (4 vCPUs, `avx2`, no VNNI), measured 2026-12-13 UTC in run `49041656695` ([result JSON](results/result_kokoro_82m_full_amd_epyc_7763.json)). No entries overlap across the three rounds. An additional run on `AMD EPYC 9V74` without VNNI exposed (run `49037851924`) remains in Actions artifacts because it shared the `amd_epyc_9v74` filename with run `49045338145`.
+- **Machine:** `AMD EPYC 7763 64-Core Processor` (4 vCPUs, `avx2`, no VNNI), measured 2026-12-13 UTC in run `49041656695` ([result JSON](results/result_kokoro_82m_full_amd_epyc_7763.json)). An earlier non-VNNI EPYC 9V74 run (`49037851924`) remains in Actions artifacts.
 - **Input:** One spoken line (voice `bm_george`) using identical IPA phonemes across every engine. RT divides each engine's audio length (9.40 to 9.63 s) by its runtime.
 - **Accuracy, load, and size:** Word error rate (WER) scores 25 LibriSpeech `test-clean` (CC BY 4.0) sentences with `faster-whisper base.en`. Sizes exclude the shared `bm_george.bin` voice file (522 KB) and tokenizer (`audio.cpp` bundles voices in its GGUF file). Kenosis Runtime load time includes model loading and worker thread setup. On the timing line, Kenosis Runtime output is bit-identical across 1 and 4 threads on both CPUs.
 
@@ -63,7 +63,7 @@ Speech-to-text model (`openai/whisper-small` and `Systran/faster-whisper-small`)
 
 - **Machine:** `INTEL(R) XEON(R) PLATINUM 8573C` (4 vCPUs, `avx512_vnni`), measured 2026-12-12 UTC in run `49037854254` ([result JSON](results/result_whisper_small_full_intel_xeon_platinum_8573c.json)).
 - **Input:** One 16.84 s recorded speech WAV clip (`6930-75918-0014`, LibriSpeech `test-clean`, CC BY 4.0). Every engine runs English greedy decoding (`beam_size=1`, no timestamps).
-- **Accuracy, decode, and size:** WER is measured over 25 LibriSpeech `test-clean` clips (703 words). Sizes sum model weights only (`faster-whisper` stores FP16 on disk; `whisper.cpp` bundles its tokenizer). External tokenizer files add 2.5 to 2.7 MB, or 8.3 MB with OpenVINO's source files. Every runtime loads its tokenizer and decodes text inside its timed process (`whisper.cpp` sets its thread count when decoding starts, after model load). On the 16.84 s timing clip, Kenosis Runtime produces identical tokens at 1 and 4 threads. No entries overlap across the three rounds.
+- **Accuracy, decode, and size:** WER is measured over 25 LibriSpeech `test-clean` clips (703 words). Sizes sum model weights only (`faster-whisper` stores FP16 on disk; `whisper.cpp` bundles its tokenizer). External tokenizer files add 2.5 to 2.7 MB, or 8.3 MB with OpenVINO's source files. Every runtime loads its tokenizer and decodes text inside its timed process (`whisper.cpp` sets its thread count when decoding starts, after model load). On the 16.84 s timing clip, Kenosis Runtime produces identical tokens at 1 and 4 threads.
 
 ## Depth-Anything-V2-Small
 
@@ -83,7 +83,7 @@ Monocular depth model (`depth-anything/Depth-Anything-V2-Small-hf`, Apache-2.0),
 | OpenVINO + public uint8 | 27.3 MB | 503.45 ms | 270.05 ms (3.70 fps) | 5,743.6 ms | 620.4 MiB | 29.03 dB / 0.9778 |
 | ONNX Runtime + Original (FP32) | 99.1 MB | 521.32 ms | 301.51 ms (3.32 fps) | 256.7 ms | 328.4 MiB | Reference |
 
-- **Machine:** `AMD EPYC 9V74 80-Core Processor` (4 vCPUs, `avx512_vnni`, `avx512_bf16`), measured 2026-12-12 UTC in run `49038213453` ([result JSON](results/result_depth_anything_v2_small_full_amd_epyc_9v74.json)). No entries overlap across the three rounds.
+- **Machine:** `AMD EPYC 9V74 80-Core Processor` (4 vCPUs, `avx512_vnni`, `avx512_bf16`), measured 2026-12-12 UTC in run `49038213453` ([result JSON](results/result_depth_anything_v2_small_full_amd_epyc_9v74.json)).
 - **Input:** One 364x364 RGB image (`000000078565.jpg`, COCO val2017, tagged Flickr Commons No known copyright restrictions).
 - **Accuracy and load:** Accuracy is measured across 24 COCO val2017 images tagged CC BY 2.0 or Flickr Commons in COCO metadata. Signal-to-noise ratio (SNR, higher is closer to FP32) and `delta1` (share of pixels with depth ratio under 1.25 vs FP32) report medians. Kenosis Runtime load time includes model loading, worker thread setup, and buffer allocation (OpenVINO creates its inference request after load timing). On the timing image, Kenosis Runtime output is bit-identical across 1 and 4 threads.
 
@@ -105,7 +105,6 @@ Text embedding model (`BAAI/bge-small-en-v1.5`, MIT), with 39,409,442 downloads 
 | ONNX Runtime + Qdrant optimized | 66.5 MB | 50.94 ms | 23.75 ms | 382.99 ms | 171.7 ms | 241.4 MiB | >0.9999 |
 
 - **Machine:** `Intel(R) Xeon(R) 6975P-C` (4 vCPUs, `avx_vnni`, `avx512_vnni`, `avx512_bf16`, `amx_int8`), measured 2026-12-12 UTC in run `49037856577` ([result JSON](results/result_bge_small_en_v1_5_full_intel_xeon_6975p_c.json)).
-- **Tied at 4t (16x128):** ONNX Runtime 34.4 MB and ONNX Runtime public INT8 (Xenova). No entries overlap at 1t (1x128), 4t (1x128), or 1t (16x128).
 - **Input:** Tokenized English text from [`data/bert_sentences_64.json`](data/bert_sentences_64.json) (1x128 and 16x128 tokens, 3 alternating rounds).
 - **Accuracy and load:** Mean cosine similarity against ONNX Runtime FP32 across 64 sentences at 64 tokens (1.0 is identical). Kenosis Runtime load time includes model loading and worker thread setup. On both timing inputs (1x128 and 16x128), Kenosis Runtime output is bit-identical across 1 and 4 threads.
 
@@ -124,5 +123,5 @@ Text embedding model (`BAAI/bge-small-en-v1.5`, MIT), with 39,409,442 downloads 
   - `openvino 2026.5.1`, `openvino-genai 2026.5.1.0`, `openvino-tokenizers 2026.5.1.0`
   - `faster-whisper 1.2.1`, `ctranslate2 4.9.2`
   - `whisper.cpp v1.9.6`, `audio.cpp v0.9.8`
-- All five committed result JSONs ran on commit `92d1d3c` on public 4-vCPU GitHub-hosted Linux runners with Sigstore artifact attestations; the SVG charts are rendered from those JSONs by [`scripts/render_charts.py`](scripts/render_charts.py).
+- Charts are rendered directly from the result JSONs by [`scripts/render_charts.py`](scripts/render_charts.py).
 - Proprietary scope: Published repository files are licensed under [Apache-2.0](LICENSE) (except `data/coco_val2017_ccby24.json` under CC BY 4.0). They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries, which remain proprietary to Core Epoch LLC. The seven Kenosis `.onnx` files in that private benchmark bundle are derived from upstream Apache-2.0 and MIT models (listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) and are not distributed by this repository.
