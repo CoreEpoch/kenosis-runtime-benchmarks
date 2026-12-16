@@ -104,7 +104,7 @@ Text embedding model (`BAAI/bge-small-en-v1.5`, MIT), with 39,409,442 downloads 
 
 - **Process isolation:** Each runtime runs in a fresh child process with one warmup pass and three timed runs.
 - **Alternating rounds:** Full runs execute three alternating rounds (round two reverses engine order) and report the median across rounds. Entries in a chart or table whose three round timings overlap are marked tied.
-- **Hardware disclosure:** Every result JSON logs the CPU model, logical CPU count, `/proc/cpuinfo` flags, compared runtime versions, and model file SHA-256 hashes. The private asset release tag and archive SHA-256 are pinned in [`models.json`](models.json).
+- **Hardware disclosure:** Every result JSON logs the CPU model, logical CPU count, `/proc/cpuinfo` flags, compared runtime versions, and model file SHA-256 hashes. The benchmark asset release tag and archive SHA-256 are pinned in [`models.json`](models.json).
 - **Dependency pinning:** Every direct and transitive Python package is pinned to an exact version and SHA-256 wheel hash in [`requirements.txt`](requirements.txt) and installed with `pip install --require-hashes --only-binary=:all:`.
 - **Verification:** Verify committed results from the repository root with `sha256sum -c results/SHA256SUMS.txt`. Every committed result JSON carries a GitHub Artifact Attestation recorded in Sigstore's Rekor transparency log, verifiable with `gh attestation verify results/<file> --owner CoreEpoch`.
 
@@ -116,4 +116,4 @@ Text embedding model (`BAAI/bge-small-en-v1.5`, MIT), with 39,409,442 downloads 
   - `faster-whisper 1.2.1`, `ctranslate2 4.9.2`
   - `whisper.cpp v1.9.6`, `audio.cpp v0.9.8`
 - Charts are rendered directly from the result JSONs by [`scripts/render_charts.py`](scripts/render_charts.py).
-- Proprietary scope: Published repository files are licensed under [Apache-2.0](LICENSE) (except `data/coco_val2017_ccby24.json` under CC BY 4.0). They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's private benchmark binaries, which remain proprietary to Core Epoch LLC. The seven Kenosis `.onnx` files in that private benchmark bundle are derived from upstream Apache-2.0 and MIT models (listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) and are not distributed by this repository.
+- Proprietary scope: Published repository files are licensed under [Apache-2.0](LICENSE) (except `data/coco_val2017_ccby24.json` under CC BY 4.0). They grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's benchmark binaries, which remain proprietary to Core Epoch LLC. The seven Kenosis `.onnx` files in that benchmark bundle are derived from upstream Apache-2.0 and MIT models (listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)) and are not distributed by this repository.
