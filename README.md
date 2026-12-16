@@ -1,6 +1,6 @@
 # Kenosis Runtime CPU Benchmarks
 
-Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a Rust CPU runtime. Published Kenosis models ship as standard `.onnx` files that run on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs supported Kenosis `.onnx` files directly on CPU.
+Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a Rust CPU runtime. Each published model ships as a standard `.onnx` file that runs on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs supported Kenosis `.onnx` files directly on CPU.
 
 This repository runs reproducible CPU benchmarks on GitHub's public 4-vCPU Linux machines. GitHub signs each result JSON with Sigstore so anyone can verify the numbers independently.
 
