@@ -157,14 +157,14 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
     cpu_tag = "AMX + VNNI" if "amx_int8" in isa_flags else ("VNNI" if has_vnni else "no VNNI")
     date_s = str(result.get("date_utc", ""))[:10]
 
-    width = 920
+    width = 980
     pad_x = 20
     label_x = 34
-    bar_x = 294
+    bar_x = 360
     plot_w = 216
-    val_x = 524
-    ram_x = 774
-    acc_x = 886
+    val_x = 590
+    ram_x = 834
+    acc_x = 946
     header_y = 88
     top_pad = 104
     row_h = 40
