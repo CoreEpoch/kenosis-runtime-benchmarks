@@ -13,7 +13,7 @@ Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloa
 | Runtime and model | Size | 1 thread | 4 threads (speed) | Load (4t) | Peak RAM (4t) | Word error (25 clips) |
 |---|---:|---:|---:|---:|---:|---:|
 | **Kenosis Runtime + Kenosis `.onnx`** | **82.8 MB** | **1,582 ms** | **767 ms (12.26x RT)** | **338.5 ms** | **323.7 MiB** | **2.42% (17/703)** |
-| ONNX Runtime + Kenosis `.onnx` (same) | 82.8 MB | 2,710 ms | 1,966 ms (4.82x RT) | 749.8 ms | 815.9 MiB | 2.56% (18/703) |
+| ONNX Runtime + Kenosis `.onnx` (82.8 MB) | 82.8 MB | 2,710 ms | 1,966 ms (4.82x RT) | 749.8 ms | 815.9 MiB | 2.56% (18/703) |
 | ONNX Runtime + public uint8 | 177.5 MB | 4,924 ms | 2,988 ms (3.22x RT) | 731.5 ms | 689.6 MiB | 3.41% (24/703) |
 | ONNX Runtime + public quantized | 92.4 MB | 4,780 ms | 3,052 ms (3.09x RT) | 447.4 ms | 588.8 MiB | 2.99% (21/703) |
 | ONNX Runtime + Original (FP32) | 325.5 MB | 6,017 ms | 3,480 ms (2.70x RT) | 713.5 ms | 819.8 MiB | 3.13% (22/703) |
@@ -25,7 +25,7 @@ Text-to-speech model (`hexgrad/Kokoro-82M`, Apache-2.0), with 13,981,691 downloa
 
 | Runtime and model | Size | 1 thread | 4 threads (speed) | Load (4t) | Peak RAM (4t) | Word error (25 clips) |
 |---|---:|---:|---:|---:|---:|---:|
-| ONNX Runtime + Kenosis `.onnx` (same) | 82.8 MB | 4,458 ms | 2,920 ms (3.24x RT) | 830.0 ms | 806.8 MiB | 2.84% (20/703) |
+| ONNX Runtime + Kenosis `.onnx` (82.8 MB) | 82.8 MB | 4,458 ms | 2,920 ms (3.24x RT) | 830.0 ms | 806.8 MiB | 2.84% (20/703) |
 | **Kenosis Runtime + Kenosis `.onnx`** | **82.8 MB** | **6,056 ms** | **3,046 ms (3.09x RT)** | **437.1 ms** | **323.5 MiB** | **2.42% (17/703)** |
 | ONNX Runtime + public quantized | 92.4 MB | 5,733 ms | 3,565 ms (2.64x RT) | 477.7 ms | 589.7 MiB | 2.56% (18/703) |
 | ONNX Runtime + public uint8 | 177.5 MB | 6,394 ms | 3,701 ms (2.60x RT) | 797.4 ms | 689.5 MiB | 3.13% (22/703) |

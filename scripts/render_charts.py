@@ -128,9 +128,12 @@ def _pick_headline_arms(result: dict) -> tuple[str, str, str, str, list[dict]]:
         ram_mb = v.get("peak_rss_mb")
         ram_txt = f"{_fmt_0dp(float(ram_mb))} MiB" if ram_mb is not None else "-"
         kind = "ke" if arm_id == "kenosis_runtime" else ("ke_onnx" if arm_id in KENOSIS_ONNX_ARMS else "rival")
+        lbl = v["label"]
+        if mid == "kokoro-82m" and lbl == "ONNX Runtime + Kenosis .onnx (same)":
+            lbl = "ONNX Runtime + Kenosis .onnx (82.8 MB)"
         raw_rows.append({
             "arm_id": arm_id,
-            "label": v["label"],
+            "label": lbl,
             "ms": float(v["median_ms"]),
             "kind": kind,
             "rm": rm,
@@ -270,10 +273,10 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
     parts.append(f'<line x1="{pad_x}" y1="{height - 42}" x2="{width - pad_x}" y2="{height - 42}" stroke="#1e293b" stroke-width="1"/>')
     parts.append(f'<rect x="{pad_x + 4}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#34d399"/>')
     parts.append(f'<text x="{pad_x + 19}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Kenosis Runtime</text>')
-    parts.append(f'<rect x="{pad_x + 126}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#38bdf8"/>')
-    parts.append(f'<text x="{pad_x + 141}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Kenosis .onnx (ORT / OpenVINO)</text>')
-    parts.append(f'<rect x="{pad_x + 322}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#475569"/>')
-    parts.append(f'<text x="{pad_x + 337}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Other runtimes &amp; FP32</text>')
+    parts.append(f'<rect x="{pad_x + 140}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#38bdf8"/>')
+    parts.append(f'<text x="{pad_x + 155}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Kenosis .onnx (ORT / OpenVINO)</text>')
+    parts.append(f'<rect x="{pad_x + 370}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#475569"/>')
+    parts.append(f'<text x="{pad_x + 385}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Other runtimes &amp; FP32</text>')
     meta_foot = f"Measured {date_s} · Median of 3 isolated rounds"
     parts.append(
         f'<text x="{width - pad_x - 4}" y="{foot_y}" text-anchor="end" fill="#64748b" font-family="{SANS}" font-size="11">{html.escape(meta_foot)}</text>'
