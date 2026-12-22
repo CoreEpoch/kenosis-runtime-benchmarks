@@ -12,57 +12,57 @@
 <text x="827.0" y="36" text-anchor="middle" fill="#6ee7b7" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">Kenosis Runtime: 1.35x vs ORT FP32</text>
 <line x1="20" y1="68" x2="960" y2="68" stroke="#1e293b" stroke-width="1"/>
 <text x="34" y="88" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">RUNTIME &amp; MODEL</text>
-<text x="360" y="88" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">SPEED (4T · SHORTER = FASTER)</text>
+<text x="368" y="88" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">SPEED (4T · SHORTER = FASTER)</text>
 <text x="834" y="88" text-anchor="end" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">PEAK RAM</text>
 <text x="946" y="88" text-anchor="end" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">WORD ERROR</text>
 <rect x="20" y="104" width="940" height="34" rx="7" fill="#38bdf8" fill-opacity="0.07" stroke="#38bdf8" stroke-opacity="0.22"/>
 <rect x="20" y="104" width="3" height="34" rx="1.5" fill="#38bdf8"/>
 <text x="34" y="126" fill="#e0f2fe" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="600">ONNX Runtime + Kenosis .onnx (82.8 MB)</text>
-<rect x="360" y="111" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="111" width="83.7" height="20" rx="4" fill="url(#keOnnxBar)"/>
+<rect x="368" y="111" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="111" width="80.6" height="20" rx="4" fill="url(#keOnnxBar)"/>
 <text x="590" y="126" fill="#7dd3fc" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">2,920 ms · 3.24x RT</text>
 <text x="834" y="126" text-anchor="end" fill="#bae6fd" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">807 MiB</text>
 <text x="946" y="126" text-anchor="end" fill="#bae6fd" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">2.84%</text>
 <rect x="20" y="144" width="940" height="34" rx="7" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55"/>
 <rect x="20" y="144" width="4" height="34" rx="2" fill="#34d399"/>
-<text x="34" y="166" fill="#ffffff" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">Kenosis Runtime + Kenosis .onnx</text>
-<rect x="360" y="151" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="151" width="87.3" height="20" rx="4" fill="url(#keBar)"/>
+<text x="34" y="166" fill="#ffffff" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700">Kenosis Runtime + Kenosis .onnx (82.8 MB)</text>
+<rect x="368" y="151" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="151" width="84.1" height="20" rx="4" fill="url(#keBar)"/>
 <text x="590" y="166" fill="#34d399" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">3,046 ms · 3.09x RT</text>
 <text x="834" y="166" text-anchor="end" fill="#ecfdf5" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">324 MiB</text>
 <text x="946" y="166" text-anchor="end" fill="#ecfdf5" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">2.42%</text>
 <text x="34" y="206" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="400">ONNX Runtime + public quantized</text>
-<rect x="360" y="191" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="191" width="102.2" height="20" rx="4" fill="#475569"/>
+<rect x="368" y="191" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="191" width="98.4" height="20" rx="4" fill="#475569"/>
 <text x="590" y="206" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">3,565 ms · 2.64x RT</text>
 <text x="834" y="206" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">590 MiB</text>
 <text x="946" y="206" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">2.56%</text>
 <rect x="20" y="224" width="940" height="34" rx="6" fill="#1e293b" fill-opacity="0.28"/>
 <text x="34" y="246" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="400">ONNX Runtime + public uint8</text>
-<rect x="360" y="231" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="231" width="106.1" height="20" rx="4" fill="#475569"/>
+<rect x="368" y="231" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="231" width="102.1" height="20" rx="4" fill="#475569"/>
 <text x="590" y="246" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">3,701 ms · 2.60x RT</text>
 <text x="834" y="246" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">690 MiB</text>
 <text x="946" y="246" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">3.13%</text>
 <text x="34" y="286" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="400">ONNX Runtime + Original (FP32)</text>
-<rect x="360" y="271" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="271" width="117.5" height="20" rx="4" fill="#475569"/>
+<rect x="368" y="271" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="271" width="113.2" height="20" rx="4" fill="#475569"/>
 <text x="590" y="286" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">4,101 ms · 2.29x RT</text>
 <text x="834" y="286" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">821 MiB</text>
 <text x="946" y="286" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">3.13%</text>
 <rect x="20" y="304" width="940" height="34" rx="6" fill="#1e293b" fill-opacity="0.28"/>
 <text x="34" y="326" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="400">audio.cpp (Q8_0 GGUF)</text>
-<rect x="360" y="311" width="216" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
-<rect x="360" y="311" width="216.0" height="20" rx="4" fill="#475569"/>
+<rect x="368" y="311" width="208" height="20" rx="4" fill="#1e293b" fill-opacity="0.65"/>
+<rect x="368" y="311" width="208.0" height="20" rx="4" fill="#475569"/>
 <text x="590" y="326" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">7,537 ms · 1.25x RT</text>
 <text x="834" y="326" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">1,267 MiB</text>
 <text x="946" y="326" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="400">2.56%</text>
 <line x1="20" y1="356" x2="960" y2="356" stroke="#1e293b" stroke-width="1"/>
 <rect x="24" y="369" width="10" height="10" rx="2" fill="#34d399"/>
-<text x="39" y="378" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Kenosis Runtime</text>
-<rect x="160" y="369" width="10" height="10" rx="2" fill="#38bdf8"/>
-<text x="175" y="378" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Kenosis .onnx (ORT / OpenVINO)</text>
-<rect x="390" y="369" width="10" height="10" rx="2" fill="#475569"/>
-<text x="405" y="378" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Other runtimes &amp; FP32</text>
-<text x="956" y="378" text-anchor="end" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Measured 2026-12-13 · Median of 3 isolated rounds</text>
+<text x="39" y="378" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Kenosis Runtime</text>
+<rect x="146" y="369" width="10" height="10" rx="2" fill="#38bdf8"/>
+<text x="161" y="378" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Kenosis .onnx (ORT / OpenVINO)</text>
+<rect x="356" y="369" width="10" height="10" rx="2" fill="#475569"/>
+<text x="371" y="378" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Other runtimes &amp; FP32</text>
+<text x="956" y="378" text-anchor="end" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Measured 2026-12-13 · Median of 3 isolated rounds</text>
 </svg>

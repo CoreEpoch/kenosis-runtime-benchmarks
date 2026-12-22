@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared utilities for reproducible CPU benchmark runs.
+"""Shared utilities for CPU benchmark runs.
 
 Copyright 2026 Core Epoch LLC. Licensed under the Apache License, Version 2.0.
 """

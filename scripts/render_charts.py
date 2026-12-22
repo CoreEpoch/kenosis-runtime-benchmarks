@@ -90,6 +90,32 @@ def _format_speed_text(mid: str, v: dict, ms: float, tied: bool) -> str:
     return f"{ms_txt}{extra}{suffix}"
 
 
+def _clean_processor(proc: str) -> str:
+    if not proc or proc != proc.upper():
+        return proc
+    # Normalize all-caps CPUID strings such as "INTEL(R) XEON(R) PLATINUM 8573C"
+    # while keeping trademark markers and model identifiers uppercase.
+    tokens = []
+    for tok in proc.split():
+        if tok == "INTEL(R)":
+            tokens.append("Intel(R)")
+        elif tok == "XEON(R)":
+            tokens.append("Xeon(R)")
+        elif tok == "PLATINUM":
+            tokens.append("Platinum")
+        elif tok == "GOLD":
+            tokens.append("Gold")
+        elif tok == "SILVER":
+            tokens.append("Silver")
+        elif tok == "BRONZE":
+            tokens.append("Bronze")
+        elif tok == "PROCESSOR":
+            tokens.append("Processor")
+        else:
+            tokens.append(tok)
+    return " ".join(tokens)
+
+
 def _pick_headline_arms(result: dict) -> tuple[str, str, str, str, list[dict]]:
     summary = result["summary"]
     mid = result["model_id"]
@@ -119,6 +145,7 @@ def _pick_headline_arms(result: dict) -> tuple[str, str, str, str, list[dict]]:
     fp32_ratio = float(arms["ort_fp32"]["ratio_vs_kenosis"]) if "ort_fp32" in arms and arms["ort_fp32"].get("ratio_vs_kenosis") else 0.0
     fp32_badge = f"Kenosis Runtime: {_fmt_2dp(fp32_ratio)}x vs ORT FP32" if fp32_ratio > 0 else ""
 
+    has_ke_onnx = any(aid in KENOSIS_ONNX_ARMS for aid in arms)
     raw_rows = []
     acc_header = "ACCURACY"
     for arm_id, v in arms.items():
@@ -130,7 +157,11 @@ def _pick_headline_arms(result: dict) -> tuple[str, str, str, str, list[dict]]:
         kind = "ke" if arm_id == "kenosis_runtime" else ("ke_onnx" if arm_id in KENOSIS_ONNX_ARMS else "rival")
         lbl = v["label"]
         if mid == "kokoro-82m" and lbl == "ONNX Runtime + Kenosis .onnx (same)":
-            lbl = "ONNX Runtime + Kenosis .onnx (82.8 MB)"
+            sz_mb = _fmt_1dp(float(v["size_bytes"]) / 1e6) if v.get("size_bytes") else "82.8"
+            lbl = f"ONNX Runtime + Kenosis .onnx ({sz_mb} MB)"
+        if kind == "ke" and has_ke_onnx and "(" not in lbl and v.get("size_bytes"):
+            sz_mb = _fmt_1dp(float(v["size_bytes"]) / 1e6)
+            lbl = f"{lbl} ({sz_mb} MB)"
         raw_rows.append({
             "arm_id": arm_id,
             "label": lbl,
@@ -153,7 +184,7 @@ def _pick_headline_arms(result: dict) -> tuple[str, str, str, str, list[dict]]:
 
 def render_result_svg(result: dict, svg_path: Path) -> None:
     subtitle_job, tkey, fp32_badge, acc_header, rows = _pick_headline_arms(result)
-    proc = result["machine"].get("processor") or "Linux x64 CPU"
+    proc = _clean_processor(result["machine"].get("processor") or "Linux x64 CPU")
     n_cpu = result["machine"].get("logical_cpus") or ""
     has_vnni = result["machine"].get("has_vnni")
     isa_flags = result["machine"].get("isa_flags_present") or []
@@ -163,8 +194,8 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
     width = 980
     pad_x = 20
     label_x = 34
-    bar_x = 360
-    plot_w = 216
+    bar_x = 368
+    plot_w = 208
     val_x = 590
     ram_x = 834
     acc_x = 946
@@ -268,18 +299,23 @@ def render_result_svg(result: dict, svg_path: Path) -> None:
             f'<text x="{acc_x}" y="{mid_y}" text-anchor="end" fill="{meta_col}" font-family="{SANS}" font-size="12" font-weight="{fw}">{html.escape(r["acc_txt"])}</text>'
         )
 
-    # Legend + concise footer
+    # Legend + concise footer (show only active bar colors with even spacing)
     foot_y = height - 20
     parts.append(f'<line x1="{pad_x}" y1="{height - 42}" x2="{width - pad_x}" y2="{height - 42}" stroke="#1e293b" stroke-width="1"/>')
-    parts.append(f'<rect x="{pad_x + 4}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#34d399"/>')
-    parts.append(f'<text x="{pad_x + 19}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Kenosis Runtime</text>')
-    parts.append(f'<rect x="{pad_x + 140}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#38bdf8"/>')
-    parts.append(f'<text x="{pad_x + 155}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Kenosis .onnx (ORT / OpenVINO)</text>')
-    parts.append(f'<rect x="{pad_x + 370}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="#475569"/>')
-    parts.append(f'<text x="{pad_x + 385}" y="{foot_y}" fill="#94a3b8" font-family="{SANS}" font-size="11">Other runtimes &amp; FP32</text>')
-    meta_foot = f"Measured {date_s} · Median of 3 isolated rounds"
+    legend_items: list[tuple[str, str, int]] = [("#34d399", "Kenosis Runtime", 122)]
+    if any(r["kind"] == "ke_onnx" for r in rows):
+        legend_items.append(("#38bdf8", "Kenosis .onnx (ORT / OpenVINO)", 210))
+    legend_items.append(("#475569", "Other runtimes & FP32", 160))
+    lx = pad_x + 4
+    for swatch, text_lbl, step_w in legend_items:
+        parts.append(f'<rect x="{lx}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="{swatch}"/>')
+        parts.append(f'<text x="{lx + 15}" y="{foot_y}" fill="#cbd5e1" font-family="{SANS}" font-size="11">{html.escape(text_lbl)}</text>')
+        lx += step_w
+    rounds = int((result.get("protocol") or {}).get("rounds") or 1)
+    rounds_txt = "1 isolated round" if rounds == 1 else f"Median of {rounds} isolated rounds"
+    meta_foot = f"Measured {date_s} · {rounds_txt}"
     parts.append(
-        f'<text x="{width - pad_x - 4}" y="{foot_y}" text-anchor="end" fill="#64748b" font-family="{SANS}" font-size="11">{html.escape(meta_foot)}</text>'
+        f'<text x="{width - pad_x - 4}" y="{foot_y}" text-anchor="end" fill="#94a3b8" font-family="{SANS}" font-size="11">{html.escape(meta_foot)}</text>'
     )
 
     parts.append("</svg>\n")
