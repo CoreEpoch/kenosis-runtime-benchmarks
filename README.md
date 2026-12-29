@@ -2,7 +2,7 @@
 
 Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a Rust CPU runtime. Each published model ships as a standard `.onnx` file that runs on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs supported Kenosis `.onnx` files directly on CPU.
 
-This repository runs CPU benchmarks on GitHub's public 4-vCPU Linux runners. Each result JSON carries a Sigstore artifact attestation so anyone can verify which public workflow and commit produced it. Published models live at [huggingface.co/CoreEpoch](https://huggingface.co/CoreEpoch), and benchmark questions go to [contact@coreepoch.dev](mailto:contact@coreepoch.dev) ([coreepoch.dev](https://coreepoch.dev)).
+This repository runs CPU benchmarks on GitHub's public 4-vCPU Linux x64 runners. Each result JSON carries a Sigstore artifact attestation so anyone can verify which public workflow and commit produced it. Published models live at [huggingface.co/CoreEpoch](https://huggingface.co/CoreEpoch), and benchmark questions go to [contact@coreepoch.dev](mailto:contact@coreepoch.dev) ([coreepoch.dev](https://coreepoch.dev)).
 
 ## 4-Thread Summary
 
@@ -51,8 +51,7 @@ sha256sum -c results/SHA256SUMS.txt
 gh attestation verify results/result_kokoro_82m_full_amd_epyc_9v74.json --owner CoreEpoch
 ```
 
-## Limits and Licenses
+## Licenses
 
-- Linux x64 only (no ARM binary yet).
 - Published repository files are licensed under [Apache-2.0](LICENSE) (except the filtered COCO metadata subset under CC BY 4.0; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 - These licenses grant no rights in Kenosis, Kenosis Runtime, or Core Epoch's benchmark binaries, which remain proprietary to Core Epoch LLC. The seven Kenosis `.onnx` files used in these benchmark runs are not distributed by this repository.
