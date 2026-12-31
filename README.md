@@ -1,6 +1,6 @@
 # Kenosis Runtime CPU Benchmarks
 
-Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a Rust CPU runtime. Each published model ships as a standard `.onnx` file that runs on CPU in both ONNX Runtime and OpenVINO. Kenosis Runtime runs supported Kenosis `.onnx` files directly on CPU.
+Core Epoch builds Kenosis, a Rust quantizer, and Kenosis Runtime, a native CPU runtime. Published models ship as standard `.onnx` files for ONNX Runtime and OpenVINO, and Kenosis Runtime executes supported models natively.
 
 This repository runs CPU benchmarks on GitHub's public 4-vCPU Linux x64 runners. Each result JSON carries a Sigstore artifact attestation so anyone can verify which public workflow and commit produced it. Published models live at [huggingface.co/CoreEpoch](https://huggingface.co/CoreEpoch), and benchmark questions go to [contact@coreepoch.dev](mailto:contact@coreepoch.dev) ([coreepoch.dev](https://coreepoch.dev)).
 
@@ -44,7 +44,7 @@ ORT = ONNX Runtime, OV = OpenVINO, and RT = times real time. Depth and BGE inclu
 
 ## Verify
 
-Every compared runtime and upstream model is pinned to a public revision, commit, or wheel SHA-256 in [models.json](models.json) and [requirements.txt](requirements.txt). Every model file's SHA-256 is logged inside the signed JSON. Every committed result JSON carries a GitHub Artifact Attestation recorded in Sigstore's Rekor log, and [`scripts/render_charts.py`](scripts/render_charts.py) renders the SVG charts directly from those JSONs.
+Compared runtimes and upstream models are pinned in [models.json](models.json) and [requirements.txt](requirements.txt). Each model's SHA-256 is logged in the signed JSON, and [`scripts/render_charts.py`](scripts/render_charts.py) renders every SVG chart directly from those files.
 
 ```bash
 sha256sum -c results/SHA256SUMS.txt
